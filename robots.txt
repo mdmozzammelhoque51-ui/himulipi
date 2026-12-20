@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+# লাইভ হওয়ার পর নিচের লাইনে আসল ঠিকানা বসাতে হবে:
+# Sitemap: https://YOUR-SITE-ADDRESS/sitemap.xml

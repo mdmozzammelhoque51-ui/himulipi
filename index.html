@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>হিমুলিপি (Himulipi) — বাংলা কবিতা ও সাহিত্য</title>
+<meta name="description" content="হিমুলিপি (Himulipi) — নুসের বাংলা কবিতা ও সাহিত্য। ইসলামিক কবিতা, প্রকৃতি, জীবন ও ছোট কবিতা পড়ুন, খুঁজুন ও শেয়ার করুন।">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="হিমুলিপি (Himulipi)">
+<meta property="og:title" content="হিমুলিপি (Himulipi) — বাংলা কবিতা">
+<meta property="og:description" content="বাংলা কবিতা পড়ুন, খুঁজুন ও শেয়ার করুন।">
+<meta name="theme-color" content="#14532d">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"হিমুলিপি","alternateName":"Himulipi","inLanguage":"bn","description":"হিমুলিপি (Himulipi) — বাংলা কবিতা ও সাহিত্যের ওয়েবসাইট"}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">মূল লেখায় যান</a>
+<header class="topbar">
+  <a class="brand" href="#home" aria-label="হিমুলিপি (Himulipi) হোম">
+    <span class="brand-mark" aria-hidden="true">হি</span>
+    <span><strong>হিমুলিপি</strong><small>Himulipi • কবিতা • সাহিত্য</small></span>
+  </a>
+  <nav class="topnav" aria-label="প্রধান মেনু">
+    <a href="#kobita">কবিতা</a><a href="#about">আমার সম্পর্কে</a><a href="#contact">যোগাযোগ</a>
+  </nav>
+  <button id="themeBtn" class="icon-btn" type="button" aria-label="ডার্ক / লাইট মোড বদলান">🌙</button>
+</header>
+<main id="main">
+  <section class="hero" id="home">
+    <div class="hero-pattern" aria-hidden="true"></div>
+    <p class="eyebrow">ঐতিহ্যিক বাংলা সাহিত্যের ছোঁয়া</p>
+    <h1>শব্দে শব্দে<br><span>মনের কথা</span></h1>
+    <p class="hero-text">হিমুলিপিতে থাকবে নুসের নিজের কবিতা ও সাহিত্য। পছন্দের কবিতা খুঁজুন, পড়ুন, আর প্রিয়জনের সঙ্গে শেয়ার করুন।</p>
+    <div class="hero-actions">
+      <a class="btn primary" href="#kobita">কবিতা পড়ুন</a>
+      <a class="btn ghost" href="#about">লেখক পরিচিতি</a>
+    </div>
+    <div class="hero-stats" aria-label="সাইটের তথ্য">
+      <span><strong id="poemCount">০</strong> কবিতা</span>
+      <span><strong id="catCount">০</strong> বিষয়</span>
+      <span>সম্পূর্ণ ফ্রি পড়া</span>
+    </div>
+  </section>
+
+  <section class="section" id="kobita" aria-labelledby="kobitaTitle">
+    <div class="section-head">
+      <div><p class="eyebrow">কবিতার ভাণ্ডার</p><h2 id="kobitaTitle">সব কবিতা</h2></div>
+      <label class="sort-label">সাজান
+        <select id="sortSelect" aria-label="কবিতা সাজান">
+          <option value="featured">পছন্দের আগে</option>
+          <option value="new">নতুন আগে</option>
+          <option value="old">পুরনো আগে</option>
+          <option value="title">নাম অনুযায়ী</option>
+        </select>
+      </label>
+    </div>
+    <label class="search-box">
+      <span aria-hidden="true">🔎</span>
+      <input id="searchInput" type="search" placeholder="কবিতার নাম, বিষয় বা লাইন খুঁজুন…" autocomplete="off">
+      <button id="clearSearch" type="button" aria-label="সার্চ মুছুন" hidden>✕</button>
+    </label>
+    <div id="categoryChips" class="chips" role="group" aria-label="কবিতার বিষয়"></div>
+    <p id="resultInfo" class="result-info" role="status"></p>
+    <div id="poemGrid" class="poem-grid"></div>
+    <div id="emptyState" class="empty" hidden>
+      <p>😔 এই খোঁজে কোনো কবিতা পাওয়া যায়নি।</p>
+      <button class="btn primary" id="resetFilters" type="button">সব কবিতা দেখুন</button>
+    </div>
+  </section>
+
+  <section class="section" id="about" aria-labelledby="aboutTitle">
+    <div class="about-card">
+      <div class="avatar" aria-hidden="true">নু</div>
+      <div>
+        <p class="eyebrow">লেখক পরিচিতি</p>
+        <h2 id="aboutTitle">নুস</h2>
+        <p>বাংলা ভাষা ও সাহিত্যের প্রতি ভালোবাসা থেকে হিমুলিপি (Himulipi)। এখানে নিজের লেখা কবিতা সাজিয়ে রাখা হবে, যাতে পাঠক সহজে পড়তে ও শেয়ার করতে পারেন।</p>
+        <p class="sample-note">ℹ️ নিচের কবিতাগুলো এখন <strong>নমুনা</strong>। নুসের আসল কবিতা পেলেই সেগুলো বসানো হবে।</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section contact" id="contact" aria-labelledby="contactTitle">
+    <p class="eyebrow">যোগাযোগ</p>
+    <h2 id="contactTitle">কথা বলুন</h2>
+    <p>কবিতা নিয়ে মতামত বা আবৃত্তির অনুরোধ জানাতে যোগাযোগ করুন।</p>
+    <div class="contact-actions">
+      <a class="btn whatsapp" href="https://wa.me/8801855748441" target="_blank" rel="noopener">💬 WhatsApp</a>
+      <a class="btn facebook" href="https://facebook.com/SunnahGraphyofficial" target="_blank" rel="noopener">f Facebook</a>
+      <button class="btn ghost" id="copySiteLink" type="button">🔗 সাইটের লিংক কপি</button>
+    </div>
+  </section>
+</main>
+<footer>
+  <p><strong>হিমুলিপি (Himulipi)</strong> — বাংলা কবিতার নিজের ঘর</p>
+  <p><small>© <span id="year"></span> নুস। কবিতা শেয়ার করলে লেখকের নামসহ শেয়ার করুন।</small></p>
+</footer>
+<nav class="bottom-nav" aria-label="নিচের মেনু">
+  <a href="#home">🏠<span>হোম</span></a>
+  <a href="#kobita">📜<span>কবিতা</span></a>
+  <a href="#about">✍️<span>লেখক</span></a>
+  <a href="#contact">💬<span>যোগাযোগ</span></a>
+</nav>
+
+<div id="reader" class="reader" role="dialog" aria-modal="true" aria-labelledby="readerTitle" hidden>
+  <div class="reader-bar">
+    <button id="readerClose" class="icon-btn" type="button" aria-label="কবিতা বন্ধ করুন">←</button>
+    <span id="readerCat" class="reader-cat"></span>
+    <div class="reader-tools">
+      <button id="fontMinus" type="button" aria-label="লেখা ছোট করুন">অ−</button>
+      <button id="fontPlus" type="button" aria-label="লেখা বড় করুন">অ+</button>
+    </div>
+  </div>
+  <article class="reader-body">
+    <h2 id="readerTitle"></h2>
+    <p id="readerMeta" class="reader-meta"></p>
+    <div id="readerText" class="reader-text"></div>
+    <div class="share-row" aria-label="কবিতা শেয়ার করুন">
+      <a id="shareFb" class="btn facebook" target="_blank" rel="noopener">Facebook শেয়ার</a>
+      <a id="shareWa" class="btn whatsapp" target="_blank" rel="noopener">WhatsApp শেয়ার</a>
+      <button id="copyPoem" class="btn ghost" type="button">📋 কবিতা কপি</button>
+      <button id="copyLink" class="btn ghost" type="button">🔗 লিংক কপি</button>
+    </div>
+    <nav class="reader-nav" aria-label="আগের ও পরের কবিতা">
+      <button id="prevPoem" type="button">← আগের কবিতা</button>
+      <button id="nextPoem" type="button">পরের কবিতা →</button>
+    </nav>
+    <h3 class="related-title">আরো পড়ুন</h3>
+    <div id="relatedGrid" class="related-grid"></div>
+  </article>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<script src="poems.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
