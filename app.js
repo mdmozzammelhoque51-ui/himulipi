@@ -52,6 +52,11 @@ async function copyText(text, okMsg) {
 const categories = ["সব", ...new Set(poems.map(p => p.category).filter(Boolean))];
 $("poemCount").textContent = bn(poems.length);
 $("catCount").textContent = bn(Math.max(categories.length - 1, 0));
+const featN = poems.filter(p => p.featured).length;
+if ($("featCount")) $("featCount").textContent = bn(featN);
+if ($("statPoems")) $("statPoems").textContent = bn(poems.length);
+if ($("statCats")) $("statCats").textContent = bn(Math.max(categories.length - 1, 0));
+if ($("statFeat")) $("statFeat").textContent = bn(featN);
 $("year").textContent = bn(new Date().getFullYear());
 
 function renderChips() {
@@ -86,14 +91,29 @@ function filtered() {
   });
   return list;
 }
+const catIcons = { "ইসলামিক": "🌙", "প্রকৃতি": "🌿", "জীবন": "🌅", "ছোট কবিতা": "✨", "আবৃত্তি": "🎙️" };
+function coverClass(p) {
+  const s = String(p.id || p.title || "");
+  let h = 0;
+  for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 10;
+  return "cover-" + h;
+}
 function cardHtml(p) {
+  const cleanTitle = String(p.title || "").replace(/^নমুনা:\s*/, "");
+  const letter = cleanTitle.trim().charAt(0) || "হি";
   return `<button type="button" class="article-card" data-id="${esc(p.id)}"
       aria-label="${esc(p.title)} পড়ুন">
-    <span class="card-cat">${esc(p.category)}${p.sample ? '<span class="sample-tag">নমুনা</span>' : ""}</span>
-    <h3>${esc(p.title)}</h3>
-    <p class="excerpt">${esc(p.intro || "")}</p>
-    <span class="card-foot"><span>${fmtDate(p.date)}</span>
-      <span class="read-more">পড়ুন →</span></span>
+    <span class="card-cover ${coverClass(p)}" aria-hidden="true">
+      <span class="cover-ico">${catIcons[p.category] || "📜"}</span>
+      <span class="cover-letter">${esc(letter)}</span>
+    </span>
+    <span class="card-body">
+      <span class="card-meta"><span class="card-cat">${esc(p.category)}</span>${p.sample ? '<span class="sample-tag">নমুনা</span>' : ""}<span>${fmtDate(p.date)}</span></span>
+      <h3>${esc(p.title)}</h3>
+      <p class="excerpt">${esc(p.intro || "")}</p>
+      <span class="card-foot"><span>✍️ নুস</span>
+        <span class="read-more">পড়ুন →</span></span>
+    </span>
   </button>`;
 }
 function render() {
