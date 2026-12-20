@@ -4,17 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>হিমুলিপি</title>
-<meta name="description" content="হিমুলিপি — নুসের কবিতা পড়ুন, খুঁজুন ও শেয়ার করুন।">
+<meta name="description" content="হিমুলিপি — নকিব হাসানের কবিতা পড়ুন, খুঁজুন ও শেয়ার করুন।">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="হিমুলিপি">
 <meta property="og:title" content="হিমুলিপি">
 <meta property="og:description" content="শব্দে শব্দে মনের কথা, একেকটা পাতায় লেখা।">
 <meta name="theme-color" content="#075985">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700;800&family=Baloo+Da+2:wght@600;700;800&family=Galada&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261221-medium1">
+<link rel="stylesheet" href="styles.css?v=20261221-premium-logo1">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"হিমুলিপি","alternateName":"Himulipi","inLanguage":"bn"}
 </script>
@@ -26,7 +26,7 @@
 <!-- ===== ১. উপরের নেভ: বাঁয়ে শুধু নাম, ডানে থ্রি-ডট মেনু ===== -->
 <header class="topbar">
   <a class="brand" href="#home" aria-label="হিমুলিপি হোম">
-    <span class="brand-mark" aria-hidden="true">হি</span>
+    <img class="brand-logo" src="logo.svg" alt="" aria-hidden="true">
     <span class="brand-text"><strong>হিমুলিপি</strong></span>
   </a>
   <div class="menu-wrap">
@@ -63,17 +63,7 @@
         <figcaption>— আজকের ভাবনা</figcaption>
       </figure>
     </div>
-    <div class="hero-globe" aria-hidden="true">
-      <div class="globe">
-        <span class="cloud c1"></span><span class="cloud c2"></span>
-        <span class="cloud c3"></span><span class="cloud c4"></span>
-        <span class="land l-a"></span><span class="land l-b"></span>
-        <span class="land l-c"></span><span class="land l-d"></span>
-        <span class="globe-shine"></span>
-      </div>
-      <div class="globe-hand"></div>
-      <p class="globe-name">হিমুলিপি</p>
-    </div>
+    <figure class="hero-picture"><img src="literature.svg" alt="খোলা বই, কলমের পালক ও প্রকৃতি — হিমুলিপির সাহিত্য ছবি"></figure>
   </div>
 </section>
 
@@ -123,16 +113,16 @@
 <section class="section reveal" id="about" aria-labelledby="aboutTitle">
   <div class="about-grid">
     <div class="about-visual" aria-hidden="true">
-      <span class="bulb-leaf">🌱</span>
-      <span class="about-letter">নু</span>
-      <span class="about-name">নুস</span>
+      <img class="about-logo" src="logo.svg" alt="" aria-hidden="true">
+      <span class="about-name">নকিব হাসান</span>
       <span class="about-role">কবি · হিমুলিপির লেখক</span>
+      <span class="about-role">📍 আশুলিয়া, সাভার, ঢাকা</span>
     </div>
     <div class="about-text">
       <h2 id="aboutTitle" class="left-title">লেখক পরিচিতি</h2>
       <span class="rule left" aria-hidden="true"></span>
-      <p>আসসালামু আলাইকুম, আমি <strong>নুস</strong>। নিজের কবিতা এখানে সাজিয়ে রাখি — পড়ুন ও শেয়ার করুন।</p>
-      <p class="sample-note">ℹ️ এখনকার লেখাগুলো <strong>নমুনা</strong>। নুসের আসল কবিতা পেলেই সেগুলো বসানো হবে।</p>
+      <p>আসসালামু আলাইকুম, আমি <strong>নকিব হাসান</strong>। নিজের কবিতা এখানে সাজিয়ে রাখি — পড়ুন ও শেয়ার করুন।</p>
+      <p class="sample-note">ℹ️ এখনকার লেখাগুলো <strong>নমুনা</strong>। নকিব হাসানের আসল কবিতা পেলেই সেগুলো বসানো হবে।</p>
       <div class="about-actions">
         <a class="btn btn-green" href="#kobita">আমার লেখা পড়ুন</a>
         <a class="btn btn-outline" href="https://facebook.com/SunnahGraphyofficial" target="_blank" rel="noopener">Facebook পেজ</a>
@@ -153,7 +143,8 @@
   </form>
   <p id="newsletterMsg" class="newsletter-msg" role="status"></p>
   <p class="newsletter-note">ইমেইল এই ব্রাউজারেই থাকবে।</p>
-  <div class="contact-actions"><a class="btn whatsapp" href="https://wa.me/8801855748441" target="_blank" rel="noopener">💬 WhatsApp</a><button class="btn btn-white" id="copySiteLink" type="button">🔗 লিংক কপি</button></div>
+  <p class="newsletter-note">📍 আশুলিয়া, সাভার, ঢাকা</p>
+  <div class="contact-actions"><button class="btn btn-white" id="copySiteLink" type="button">🔗 লিংক কপি</button></div>
 </section>
 
 </main>
@@ -162,19 +153,17 @@
 <footer>
   <div class="footer-grid">
     <div>
-      <p class="footer-brand"><span class="brand-mark" aria-hidden="true">হি</span> হিমুলিপি</p>
+      <p class="footer-brand"><img class="brand-logo" src="logo.svg" alt="" aria-hidden="true"> হিমুলিপি</p>
       <p>শব্দে শব্দে মনের কথা, একেকটা পাতায় লেখা।</p>
       <p class="socials">
         <a href="https://facebook.com/SunnahGraphyofficial" target="_blank" rel="noopener" aria-label="Facebook">f</a>
-        <a href="https://wa.me/8801855748441" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
-      </p>
+        </p>
     </div>
     <div>
-      <strong>যোগাযোগ</strong>
-      <p>📍 নেত্রকোণা, বাংলাদেশ</p>
-      <p>📱 <a href="https://wa.me/8801855748441" target="_blank" rel="noopener">01855-748441</a></p>
+      <strong>লেখক</strong>
+      <p>✍️ নকিব হাসান</p>
+      <p>📍 আশুলিয়া, সাভার, ঢাকা</p>
       <p>🌐 হিমুলিপি</p>
-    </div>
     </div>
     <div>
       <strong>পড়ুন</strong>
@@ -186,7 +175,7 @@
       </nav>
     </div>
   </div>
-  <p class="footer-copy"><small>© <span id="year"></span> নুস · হিমুলিপি। কবিতা শেয়ার করলে লেখকের নামসহ শেয়ার করুন।</small></p>
+  <p class="footer-copy"><small>© <span id="year"></span> নকিব হাসান · হিমুলিপি। কবিতা শেয়ার করলে লেখকের নামসহ শেয়ার করুন।</small></p>
 </footer>
 
 <div id="reader" class="reader" role="dialog" aria-modal="true" aria-labelledby="readerTitle" hidden>
@@ -218,7 +207,7 @@
 </div>
 <button id="backTop" type="button" aria-label="উপরে যান" hidden>↑</button>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
-<script src="poems.js"></script>
-<script src="app.js?v=20261221-medium1"></script>
+<script src="poems.js?v=20261221-premium-logo1"></script>
+<script src="app.js?v=20261221-premium-logo1"></script>
 </body>
 </html>

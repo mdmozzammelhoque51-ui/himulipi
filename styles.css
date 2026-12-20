@@ -167,3 +167,8 @@ html[data-theme="dark"] .sample-note{background:#2a1c08;color:#fed7aa}
 .three-col article{max-width:34rem;margin:auto}}
 @media(max-width:560px){.check-list,.diff-grid,.footer-grid{grid-template-columns:1fr}.date-badge{flex-basis:70px;width:70px;height:70px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+.brand-logo{width:46px;height:46px;flex:none;filter:drop-shadow(0 4px 10px rgba(2,132,199,.35))}
+.hero-picture{margin:0;text-align:center}.hero-picture img{width:min(430px,88vw);height:auto;border-radius:28px;box-shadow:0 28px 60px rgba(2,44,73,.35);border:3px solid rgba(255,255,255,.75)}
+.about-logo{width:118px;height:118px;margin:auto;filter:drop-shadow(0 12px 24px rgba(2,132,199,.3))}
+.footer-brand .brand-logo{width:38px;height:38px;vertical-align:middle}
