@@ -10,10 +10,11 @@ let currentId = null;
 let readerSize = 1.25;
 
 /* ---- theme ---- */
-const savedTheme = localStorage.getItem("sahitya-theme");
-if (savedTheme) document.documentElement.dataset.theme = savedTheme;
-else if (matchMedia("(prefers-color-scheme: dark)").matches)
-  document.documentElement.dataset.theme = "dark";
+/* Default is always clean white (light), like the reference page.
+   Phone dark-mode must NOT turn the page background dark.
+   Dark only if the reader taps the toggle in the three-dot menu. */
+const savedTheme = localStorage.getItem("himulipi-theme-v2");
+document.documentElement.dataset.theme = savedTheme === "dark" ? "dark" : "light";
 function syncThemeBtn() {
   $("themeIcon").textContent =
     document.documentElement.dataset.theme === "dark" ? "☀️" : "🌙";
@@ -21,7 +22,7 @@ function syncThemeBtn() {
 $("themeBtn").addEventListener("click", () => {
   const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
   document.documentElement.dataset.theme = next;
-  localStorage.setItem("sahitya-theme", next);
+  localStorage.setItem("himulipi-theme-v2", next);
   syncThemeBtn();
 });
 syncThemeBtn();
