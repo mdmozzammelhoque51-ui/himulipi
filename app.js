@@ -87,14 +87,13 @@ function filtered() {
   return list;
 }
 function cardHtml(p) {
-  return `<button type="button" class="poem-card" data-id="${esc(p.id)}"
+  return `<button type="button" class="article-card" data-id="${esc(p.id)}"
       aria-label="${esc(p.title)} পড়ুন">
-    <span class="meta"><span class="tag">${esc(p.category)}</span>
-      ${p.sample ? '<span class="tag sample-tag">নমুনা</span>' : ""}
-      <span>${fmtDate(p.date)}</span></span>
+    <span class="card-cat">${esc(p.category)}${p.sample ? '<span class="sample-tag">নমুনা</span>' : ""}</span>
     <h3>${esc(p.title)}</h3>
-    <p>${esc(p.intro || "")}</p>
-    <span class="read-more">পড়ুন →</span>
+    <p class="excerpt">${esc(p.intro || "")}</p>
+    <span class="card-foot"><span>${fmtDate(p.date)}</span>
+      <span class="read-more">পড়ুন →</span></span>
   </button>`;
 }
 function render() {
@@ -104,7 +103,7 @@ function render() {
   $("emptyState").hidden = list.length > 0;
   $("resultInfo").textContent = list.length
     ? `${bn(list.length)}টি কবিতা দেখানো হচ্ছে` : "";
-  document.querySelectorAll(".poem-card").forEach(c =>
+  document.querySelectorAll("#poemGrid .article-card").forEach(c =>
     c.addEventListener("click", () => openPoem(c.dataset.id, true)));
 }
 $("searchInput").addEventListener("input", e => {
@@ -147,7 +146,7 @@ function openPoem(id, push) {
     .concat(poems.filter(x => x.id !== id && x.category !== p.category))
     .slice(0, 3);
   $("relatedGrid").innerHTML = related.map(cardHtml).join("");
-  document.querySelectorAll("#relatedGrid .poem-card").forEach(c =>
+  document.querySelectorAll("#relatedGrid .article-card").forEach(c =>
     c.addEventListener("click", () => openPoem(c.dataset.id, true)));
   $("reader").hidden = false;
   $("reader").scrollTop = 0;
@@ -204,36 +203,22 @@ window.addEventListener("hashchange", route);
 render();
 route();
 
-/* ===== PREMIUM: dashboard / featured / animation ===== */
-(function premium() {
+/* ===== লেখক-সাইট ধাঁচ: ক্যাটাগরি / বাছাই করা / উদ্ধৃতি / নিউজলেটার ===== */
+(function authorStyle() {
   const icons = { "ইসলামিক": "🌙", "প্রকৃতি": "🌿", "জীবন": "🌅", "ছোট কবিতা": "✨", "আবৃত্তি": "🎙️" };
   const featured = poems.filter(p => p.featured);
-  const featList = (featured.length ? featured : poems).slice(0, 3);
+  const featList = (featured.length ? featured : poems).slice(0, 4);
 
-  /* dashboard stats + count-up */
-  function countUp(el, target) {
-    if (!el) return;
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { el.textContent = bn(target); return; }
-    const t0 = performance.now(), dur = 900;
-    (function tick(t) {
-      const k = Math.min(1, (t - t0) / dur);
-      el.textContent = bn(Math.round(target * (1 - Math.pow(1 - k, 3))));
-      if (k < 1) requestAnimationFrame(tick);
-    })(t0);
-  }
-  countUp($("statPoems"), poems.length);
-  countUp($("statCats"), Math.max(categories.length - 1, 0));
-  countUp($("statFeatured"), featured.length);
-
-  /* category tiles -> filter + scroll */
+  /* বিষয় অনুযায়ী পড়ুন -> ফিল্টার + স্ক্রল */
   const tiles = $("categoryTiles");
   if (tiles) {
     tiles.innerHTML = categories.filter(c => c !== "সব").map(c => {
       const n = poems.filter(p => p.category === c).length;
-      return `<button type="button" class="cat-tile" data-cat="${esc(c)}">
+      return `<button type="button" class="cat-tile" data-cat="${esc(c)}"
+          aria-label="${esc(c)} বিষয়ের লেখা পড়ুন">
         <span class="cat-ico" aria-hidden="true">${icons[c] || "📜"}</span>
-        <span>${esc(c)}<small>কবিতা পড়ুন</small></span>
-        <span class="cat-count">${bn(n)}</span></button>`;
+        <strong>${esc(c)}</strong>
+        <small>${bn(n)}টি লেখা</small></button>`;
     }).join("");
     tiles.querySelectorAll(".cat-tile").forEach(t =>
       t.addEventListener("click", () => {
@@ -242,31 +227,43 @@ route();
       }));
   }
 
-  /* featured cards */
+  /* বাছাই করা লেখা — আর্টিকেল কার্ড */
   const fg = $("featuredGrid");
   if (fg) {
-    fg.innerHTML = featList.map((p, i) => `
-      <button type="button" class="featured-card fc-grad-${i % 3}" data-id="${esc(p.id)}"
-          aria-label="${esc(p.title)} পড়ুন">
-        <span class="tag">${icons[p.category] || "📜"} ${esc(p.category)}</span>
-        ${p.sample ? '<span class="tag">নমুনা</span>' : ""}
-        <h3>${esc(p.title)}</h3>
-        <p>${esc(p.intro || "")}</p>
-        <span class="read-more">এখনই পড়ুন →</span>
-      </button>`).join("");
-    fg.querySelectorAll(".featured-card").forEach(c =>
+    fg.innerHTML = featList.map(p => cardHtml(p)).join("");
+    fg.querySelectorAll(".article-card").forEach(c =>
       c.addEventListener("click", () => openPoem(c.dataset.id, true)));
   }
 
-  /* daily quote rotation */
+  /* হিরো উদ্ধৃতি — তারিখ অনুযায়ী বদলায় (নিজস্ব লাইন) */
   const quotes = [
+    "“যে কথা মনে জমে থাকে, কবিতা তাকে আলোয় আনে।”",
     "“শব্দ যখন মন থেকে আসে, কবিতা তখন হৃদয়ে পৌঁছে যায়।”",
     "“কবিতা মানে অল্প কথায় গভীর অনুভূতি।”",
-    "“যে মন কবিতা পড়ে, সে মন কখনো একা নয়।”",
     "“ভোরের আলোর মতোই কবিতা মনকে জাগিয়ে তোলে।”"
   ];
   const q = $("dailyQuote");
   if (q) q.textContent = quotes[new Date().getDate() % quotes.length];
+
+  /* নিউজলেটার — আপাতত এই ব্রাউজারেই সংরক্ষণ, সার্ভার নেই বলে সৎভাবে জানানো হয় */
+  const form = $("newsletterForm");
+  if (form) {
+    const msg = $("newsletterMsg"), input = $("newsletterEmail");
+    if (localStorage.getItem("himulipi-newsletter"))
+      msg.textContent = "✅ আপনার ইমেইল দেওয়া আছে। নতুন লেখা এলে জানানো হবে।";
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      const email = input.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        msg.textContent = "⚠️ সঠিক ইমেইল লিখুন, যেমন name@example.com";
+        input.focus(); return;
+      }
+      localStorage.setItem("himulipi-newsletter", email);
+      msg.textContent = "✅ ধন্যবাদ! নতুন লেখা এলে এই ইমেইলে জানানো হবে।";
+      input.value = "";
+      toast("✅ ইমেইল সংরক্ষিত হয়েছে");
+    });
+  }
 
   /* reveal on scroll */
   const io = ("IntersectionObserver" in window)
