@@ -17,9 +17,9 @@ h1,h2,h3{font-family:"Baloo Da 2","Anek Bangla",sans-serif;line-height:1.25;marg
 .top-menu a,.menu-theme{padding:11px 14px;border-radius:9px;text-decoration:none;font-weight:600;background:none;border:0;text-align:left;font:inherit;cursor:pointer;display:flex;gap:8px;align-items:center}
 .top-menu a:hover,.menu-theme:hover{background:#ecfeff;color:var(--blue-900)}
 .hero{background:linear-gradient(100deg,#075985 0%,#0284c7 45%,#0ea5e9 80%,#38bdf8 100%);color:#fff;overflow:hidden}
-.hero-inner{max-width:1180px;margin:auto;display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:center;padding:clamp(36px,6vw,76px) clamp(18px,4vw,48px) clamp(30px,5vw,60px)}
+.hero-inner{max-width:1180px;margin:auto;display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:center;padding:clamp(28px,4.5vw,48px) clamp(18px,4vw,48px)}
 .hero-kicker{display:inline-block;background:rgba(2,44,73,.55);padding:4px 14px;border-radius:4px;font-weight:700;letter-spacing:.06em;font-size:.85rem;margin:0 0 16px}
-.hero h1{font-size:clamp(2.1rem,5.2vw,3.7rem);font-weight:800}
+.hero h1{font-size:clamp(1.9rem,4.2vw,3rem);font-weight:800}
 .hero-sub{max-width:34rem;color:#e0f2fe;font-size:1.08rem}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 26px;border-radius:6px;border:0;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;transition:transform .15s,box-shadow .15s}
 .btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(0,0,0,.22)}
@@ -28,11 +28,11 @@ h1,h2,h3{font-family:"Baloo Da 2","Anek Bangla",sans-serif;line-height:1.25;marg
 .btn-outline{background:#fff;border:2px solid var(--sky);color:var(--blue-900)}
 .btn-outline-light{background:transparent;border:2px solid #fff;color:#fff}
 .btn-white{background:#fff;color:var(--blue-900)}
-.hero-quote{margin:28px 0 0;max-width:30rem;background:rgba(255,255,255,.12);border-left:4px solid var(--lime-soft);border-radius:10px;padding:14px 18px}
+.hero-quote{margin:20px 0 0;max-width:30rem;background:rgba(255,255,255,.12);border-left:4px solid var(--lime-soft);border-radius:10px;padding:14px 18px}
 .hero-quote blockquote{margin:0;font-family:"Tiro Bangla",serif;font-style:italic;font-size:1.12rem}
 .hero-quote figcaption{color:#bae6fd;font-size:.9rem}
 .hero-globe{text-align:center}
-.globe{position:relative;width:min(380px,78vw);aspect-ratio:1;margin:auto;border-radius:50%;background:radial-gradient(circle at 34% 28%,#7dd3fc,#0284c7 46%,#075985 78%,#0c4a6e);box-shadow:inset -34px -30px 70px rgba(2,44,73,.55),inset 22px 20px 50px rgba(186,230,253,.5),0 34px 60px rgba(2,44,73,.45);overflow:hidden;animation:floaty 7s ease-in-out infinite}
+.globe{position:relative;width:min(300px,70vw);aspect-ratio:1;margin:auto;border-radius:50%;background:radial-gradient(circle at 34% 28%,#7dd3fc,#0284c7 46%,#075985 78%,#0c4a6e);box-shadow:inset -34px -30px 70px rgba(2,44,73,.55),inset 22px 20px 50px rgba(186,230,253,.5),0 34px 60px rgba(2,44,73,.45);overflow:hidden;animation:floaty 7s ease-in-out infinite}
 @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
 .land{position:absolute;border-radius:46% 54% 58% 42%/52% 44% 56% 48%;background:radial-gradient(circle at 40% 35%,#a3e635,#4d7c0f 72%)}
 .l-a{width:46%;height:34%;left:16%;top:12%}.l-b{width:38%;height:42%;right:10%;top:30%}
@@ -43,9 +43,9 @@ h1,h2,h3{font-family:"Baloo Da 2","Anek Bangla",sans-serif;line-height:1.25;marg
 .c1{width:34%;height:7%;left:6%;top:16%}.c2{width:28%;height:6%;right:8%;top:34%}
 .c3{width:38%;height:7%;left:12%;bottom:20%}.c4{width:22%;height:5%;right:20%;top:8%}
 .globe-shine{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 28% 20%,rgba(255,255,255,.5),transparent 42%)}
-.globe-hand{width:min(340px,70vw);height:56px;margin:-16px auto 0;border-radius:50%;background:radial-gradient(ellipse at 50% 0%,#fcd9b8,#e8b48c 62%,transparent 72%)}
+.globe-hand{width:min(270px,62vw);height:42px;margin:-16px auto 0;border-radius:50%;background:radial-gradient(ellipse at 50% 0%,#fcd9b8,#e8b48c 62%,transparent 72%)}
 .globe-name{font-family:"Galada",cursive;font-size:2rem;margin:2px 0 0;color:#ecfccb;text-shadow:0 3px 14px rgba(2,44,73,.6)}
-.section{background:#ffffff;max-width:1180px;margin:auto;padding:clamp(44px,7vw,84px) clamp(18px,4vw,48px);text-align:center}
+.section{background:#ffffff;max-width:1100px;margin:auto;padding:clamp(32px,5vw,56px) clamp(18px,4vw,48px);text-align:center}
 .eyebrow{color:var(--sky);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.82rem;margin:0 0 8px}
 .section h2,.green-band h2,.cta-band h2{font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800}
 .rule{display:block;width:120px;height:3px;margin:16px auto;background:linear-gradient(90deg,transparent,var(--cyan),transparent);position:relative}
@@ -58,7 +58,7 @@ h1,h2,h3{font-family:"Baloo Da 2","Anek Bangla",sans-serif;line-height:1.25;marg
 .three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;text-align:left}
 .three-col article{display:flex;gap:16px}.col-ico{font-size:1.9rem;line-height:1}
 .three-col h3{font-size:1.12rem;margin-bottom:6px}.three-col p{margin:0;color:var(--muted);font-size:.96rem}
-.blue-band{background:linear-gradient(100deg,#38bdf8,#22d3ee);padding:clamp(40px,6vw,68px) clamp(18px,4vw,48px);color:#fff}
+.blue-band{background:linear-gradient(100deg,#38bdf8,#22d3ee);padding:clamp(28px,4vw,44px) clamp(18px,4vw,48px);color:#fff}
 .band-grid{max-width:1180px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:34px}
 .cat-tile{background:none;border:0;color:#fff;font:inherit;cursor:pointer;text-align:center;padding:6px}
 .cat-ico{display:grid;place-items:center;width:76px;height:76px;margin:0 auto 16px;background:#fff;border-radius:8px;font-size:2rem;box-shadow:0 12px 26px rgba(2,44,73,.3);transition:transform .15s}
@@ -110,7 +110,7 @@ h1,h2,h3{font-family:"Baloo Da 2","Anek Bangla",sans-serif;line-height:1.25;marg
 .shots{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .shot{position:relative;height:150px;border:0;border-radius:8px;cursor:pointer;overflow:hidden;font:inherit}
 .shot span{position:absolute;left:12px;bottom:10px;color:#fff;font-weight:800;text-shadow:0 2px 10px rgba(0,0,0,.55);text-align:left}
-.cta-band{background:#06b6d4;color:#fff;text-align:center;padding:clamp(40px,6vw,64px) clamp(18px,4vw,48px)}
+.cta-band{background:#06b6d4;color:#fff;text-align:center;padding:clamp(30px,4.5vw,48px) clamp(18px,4vw,48px)}
 .cta-band h2 span{font-weight:500}
 .newsletter-form{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
 .newsletter-form input{font:inherit;padding:12px 18px;border-radius:6px;border:0;min-width:min(320px,86vw)}
@@ -128,7 +128,7 @@ h1,h2,h3{font-family:"Baloo Da 2","Anek Bangla",sans-serif;line-height:1.25;marg
 .about-actions,.contact-actions{display:flex;gap:12px;flex-wrap:wrap}.contact-actions{justify-content:center}
 .whatsapp{background:#25d366;color:#fff}.facebook{background:#1877f2;color:#fff}
 .stats-line{color:var(--muted);font-weight:700;margin-top:26px}
-footer{background:#262626;color:#d4d4d4;padding:56px clamp(18px,4vw,48px) 0}
+footer{background:#262626;color:#d4d4d4;padding:40px clamp(18px,4vw,48px) 0}
 .footer-grid{max-width:1180px;margin:auto;display:grid;grid-template-columns:1.2fr 1fr 1fr .8fr;gap:38px}
 .footer-brand{font-family:"Baloo Da 2";font-size:1.5rem;color:#fff;display:flex;gap:10px;align-items:center;margin:0 0 10px}
 footer strong{color:#fff;display:block;margin-bottom:14px;letter-spacing:.06em;text-transform:uppercase;font-size:.9rem}

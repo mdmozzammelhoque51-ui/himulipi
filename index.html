@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700;800&family=Baloo+Da+2:wght@600;700;800&family=Galada&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261221-white-bg1">
+<link rel="stylesheet" href="styles.css?v=20261221-medium1">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"হিমুলিপি","alternateName":"Himulipi","inLanguage":"bn"}
 </script>
@@ -36,13 +36,11 @@
     </button>
     <nav id="topMenu" class="top-menu" aria-label="প্রধান মেনু" hidden>
       <a href="#home">হোম</a>
-      <a href="#welcome">পরিচিতি</a>
       <a href="#featured">বাছাই করা</a>
       <a href="#kobita">সব লেখা</a>
       <a href="#categories">বিষয়</a>
       <a href="#about">লেখক</a>
-      <a href="#newsletter">নতুন লেখার খবর</a>
-      <a href="#contact">যোগাযোগ</a>
+      <a href="#newsletter">যোগাযোগ</a>
       <button id="themeBtn" class="menu-theme" type="button">
         <span id="themeIcon" aria-hidden="true">🌙</span>
         <span>ডার্ক / লাইট মোড</span>
@@ -57,8 +55,8 @@
   <div class="hero-inner">
     <div class="hero-text">
       <p class="hero-kicker">শব্দে শব্দে মনের কথা</p>
-      <h1>মন ছুঁয়ে যাওয়া<br>কবিতা পড়ুন<br>এক জায়গায়</h1>
-      <p class="hero-sub">ইসলামিক, প্রকৃতি, জীবন আর ছোট কবিতা — প্রতিটি লেখা মনের কথা বলে। পড়ুন, খুঁজুন, প্রিয়জনকে শেয়ার করুন।</p>
+      <h1>মন ছুঁয়ে যাওয়া কবিতা</h1>
+      <p class="hero-sub">পড়ুন, খুঁজুন, শেয়ার করুন।</p>
       <a class="btn btn-orange" href="#kobita">আরো পড়ুন →</a>
       <figure class="hero-quote">
         <blockquote id="dailyQuote">“যে কথা মনে জমে থাকে, কবিতা তাকে আলোয় আনে।”</blockquote>
@@ -79,58 +77,22 @@
   </div>
 </section>
 
-<!-- ===== ৩. স্বাগতম: মাঝখানে শিরোনাম + ৩ কলাম ===== -->
-<section class="section welcome reveal" id="welcome" aria-labelledby="welcomeTitle">
-  <p class="eyebrow">হিমুলিপিতে স্বাগতম</p>
-  <h2 id="welcomeTitle">কবিতার আপন ঠিকানা</h2>
-  <span class="rule" aria-hidden="true"></span>
-  <p class="lead">হিমুলিপি মানে শব্দের ভেতর লুকানো মনের কথা। প্রতিটি লেখা সাজানো হয় যাতে পাঠক এক মুহূর্ত থেমে নিজের মনকে খুঁজে পান।</p>
-  <div class="three-col">
-    <article>
-      <span class="col-ico orange">🌙</span>
-      <div><h3>ঈমান ও আলো</h3>
-      <p>ইসলামিক ভাবনার কবিতা, যা মনকে আল্লাহর দিকে ফেরায় আর অন্তরে শান্তি আনে।</p></div>
-    </article>
-    <article>
-      <span class="col-ico orange">🌿</span>
-      <div><h3>প্রকৃতি ও জীবন</h3>
-      <p>নদী, বৃষ্টি, সবুজ আর প্রতিদিনের জীবনের গল্প — ছন্দে ছন্দে বলা।</p></div>
-    </article>
-    <article>
-      <span class="col-ico orange">🎙️</span>
-      <div><h3>আবৃত্তির জন্য</h3>
-      <p>কণ্ঠে তোলার মতো ছন্দময় লেখা, সবার কাছে পৌঁছে দেওয়ার জন্য।</p></div>
-    </article>
-  </div>
-</section>
-
-<!-- ===== ৪. নীল ব্যান্ড: ৩টি সাদা আইকন-বাক্স ===== -->
+<!-- ===== ৪\. নীল ব্যান্ড: ৩টি সাদা আইকন-বাক্স ===== -->
 <section class="blue-band reveal" id="categories" aria-labelledby="catTitle">
   <h2 id="catTitle" class="sr-only">বিষয় অনুযায়ী পড়ুন</h2>
   <div id="categoryTiles" class="band-grid"></div>
-  <p class="band-note">বিষয়ে চাপ দিলেই সেই বিষয়ের সব লেখা নিচে দেখাবে।</p>
+  
 </section>
 
 <!-- ===== ৫. বাছাই করা: ছবিওয়ালা কার্ড ===== -->
 <section class="section reveal" id="featured" aria-labelledby="featuredTitle">
-  <p class="eyebrow">পাঠকের জন্য সেরা</p>
   <h2 id="featuredTitle">বাছাই করা লেখা</h2>
   <span class="rule" aria-hidden="true"></span>
   <div id="featuredGrid" class="news-grid featured-grid"></div>
 </section>
 
-<!-- ===== ৬. সবুজ সেকশন: বিষয় তালিকা ===== -->
-<section class="green-band reveal" aria-labelledby="greenTitle">
-  <h2 id="greenTitle">আমাদের বিষয়সমূহ</h2>
-  <span class="rule light" aria-hidden="true"></span>
-  <p class="lead light">প্রতিটি বিষয়ের লেখা আলাদা করে সাজানো — যেটা মন চায়, সেটাই পড়ুন।</p>
-  <ul class="check-list" id="checkList"></ul>
-  <a class="btn btn-outline-light" href="#kobita">সব লেখা দেখুন →</a>
-</section>
-
-<!-- ===== ৭. সব লেখা: সার্চ + কার্ড ===== -->
+<!-- ===== ৭\. সব লেখা: সার্চ + কার্ড ===== -->
 <section class="section reveal" id="kobita" aria-labelledby="kobitaTitle">
-  <p class="eyebrow">সব লেখা</p>
   <h2 id="kobitaTitle">কবিতা ও লেখা</h2>
   <span class="rule" aria-hidden="true"></span>
   <div class="tools">
@@ -157,33 +119,6 @@
   </div>
 </section>
 
-<!-- ===== ৮. নতুন লেখা + বাছাই করা ছবি (দুই কলাম) ===== -->
-<section class="section two-col reveal" aria-label="নতুন ও বাছাই করা লেখা">
-  <div>
-    <h2 class="left-title">সর্বশেষ লেখা</h2>
-    <div id="latestList" class="latest-list"></div>
-    <a class="btn btn-green" href="#kobita">আরো লেখা পড়ুন →</a>
-  </div>
-  <div>
-    <h2 class="left-title">বাছাই করা ছবি</h2>
-    <div id="featuredShots" class="shots"></div>
-  </div>
-</section>
-
-<!-- ===== ৯. নীল CTA ব্যান্ড ===== -->
-<section class="cta-band reveal" id="newsletter" aria-labelledby="newsTitle">
-  <h2 id="newsTitle">দেরি করবেন না! <span>নতুন লেখার খবর পান</span></h2>
-  <p>ইমেইল দিয়ে রাখুন, নতুন কবিতা প্রকাশ হলেই জানিয়ে দেওয়া হবে।</p>
-  <form id="newsletterForm" class="newsletter-form" novalidate>
-    <label class="sr-only" for="newsletterEmail">আপনার ইমেইল</label>
-    <input id="newsletterEmail" type="email" inputmode="email" autocomplete="email" placeholder="আপনার ইমেইল লিখুন">
-    <button class="btn btn-outline-light" type="submit">খবর পেতে চাই →</button>
-    <a class="btn btn-white" href="https://facebook.com/SunnahGraphyofficial" target="_blank" rel="noopener">Facebook পেজ</a>
-  </form>
-  <p id="newsletterMsg" class="newsletter-msg" role="status"></p>
-  <p class="newsletter-note">ইমেইল আপাতত এই ব্রাউজারেই সংরক্ষিত থাকবে, অন্য কারো সঙ্গে শেয়ার করা হবে না।</p>
-</section>
-
 <!-- ===== ১০. লেখক: বাঁয়ে ছবি-প্যানেল, ডানে লেখা ===== -->
 <section class="section reveal" id="about" aria-labelledby="aboutTitle">
   <div class="about-grid">
@@ -194,16 +129,9 @@
       <span class="about-role">কবি · হিমুলিপির লেখক</span>
     </div>
     <div class="about-text">
-      <h2 id="aboutTitle" class="left-title">হিমুলিপির বিশেষত্ব</h2>
+      <h2 id="aboutTitle" class="left-title">লেখক পরিচিতি</h2>
       <span class="rule left" aria-hidden="true"></span>
-      <p>আসসালামু আলাইকুম, আমি <strong>নুস</strong>। বাংলা ভাষা ও সাহিত্যের প্রতি ভালোবাসা থেকে হিমুলিপি। এখানে নিজের লেখা কবিতা সাজিয়ে রাখা হবে, যাতে পাঠক সহজে পড়তে ও শেয়ার করতে পারেন।</p>
-      <p>কবিতা আমার কাছে শুধু ছন্দ নয় — মনের কথা, ঈমানের আলো আর প্রকৃতির সৌন্দর্য একসাথে বলার ভাষা।</p>
-      <div class="diff-grid">
-        <div><span>✍️</span><div><strong>নিজের লেখা:</strong><p>প্রতিটি কবিতা নিজের মন থেকে লেখা।</p></div></div>
-        <div><span>📖</span><div><strong>সহজ পড়া:</strong><p>বড় হরফে, মোবাইলেই আরামে পড়া যায়।</p></div></div>
-        <div><span>🔗</span><div><strong>শেয়ার করা যায়:</strong><p>প্রতিটি লেখার আলাদা লিংক আছে।</p></div></div>
-        <div><span>🆓</span><div><strong>সম্পূর্ণ ফ্রি:</strong><p>সবার জন্য উন্মুক্ত, কোনো খরচ নেই।</p></div></div>
-      </div>
+      <p>আসসালামু আলাইকুম, আমি <strong>নুস</strong>। নিজের কবিতা এখানে সাজিয়ে রাখি — পড়ুন ও শেয়ার করুন।</p>
       <p class="sample-note">ℹ️ এখনকার লেখাগুলো <strong>নমুনা</strong>। নুসের আসল কবিতা পেলেই সেগুলো বসানো হবে।</p>
       <div class="about-actions">
         <a class="btn btn-green" href="#kobita">আমার লেখা পড়ুন</a>
@@ -213,19 +141,21 @@
   </div>
 </section>
 
-<!-- ===== যোগাযোগ ===== -->
-<section class="section contact reveal" id="contact" aria-labelledby="contactTitle">
-  <p class="eyebrow">যোগাযোগ</p>
-  <h2 id="contactTitle">কথা বলুন</h2>
-  <span class="rule" aria-hidden="true"></span>
-  <p class="lead">কবিতা নিয়ে মতামত বা আবৃত্তির অনুরোধ জানাতে যোগাযোগ করুন।</p>
-  <div class="contact-actions">
-    <a class="btn whatsapp" href="https://wa.me/8801855748441" target="_blank" rel="noopener">💬 WhatsApp</a>
-    <a class="btn facebook" href="https://facebook.com/SunnahGraphyofficial" target="_blank" rel="noopener">f Facebook</a>
-    <button class="btn btn-outline" id="copySiteLink" type="button">🔗 সাইটের লিংক কপি</button>
-  </div>
-  <p class="stats-line"><span id="poemCount">০</span>টি লেখা · <span id="catCount">০</span>টি বিষয় · <span id="featCount">০</span>টি বাছাই করা</p>
+
+<!-- ===== ৯\. নীল CTA ব্যান্ড ===== -->
+<section class="cta-band reveal" id="newsletter" aria-labelledby="newsTitle">
+  <h2 id="newsTitle">নতুন লেখার খবর পান</h2>
+  <form id="newsletterForm" class="newsletter-form" novalidate>
+    <label class="sr-only" for="newsletterEmail">আপনার ইমেইল</label>
+    <input id="newsletterEmail" type="email" inputmode="email" autocomplete="email" placeholder="আপনার ইমেইল লিখুন">
+    <button class="btn btn-outline-light" type="submit">খবর পেতে চাই →</button>
+    <a class="btn btn-white" href="https://facebook.com/SunnahGraphyofficial" target="_blank" rel="noopener">Facebook পেজ</a>
+  </form>
+  <p id="newsletterMsg" class="newsletter-msg" role="status"></p>
+  <p class="newsletter-note">ইমেইল এই ব্রাউজারেই থাকবে।</p>
+  <div class="contact-actions"><a class="btn whatsapp" href="https://wa.me/8801855748441" target="_blank" rel="noopener">💬 WhatsApp</a><button class="btn btn-white" id="copySiteLink" type="button">🔗 লিংক কপি</button></div>
 </section>
+
 </main>
 
 <!-- ===== ১১. গাঢ় ফুটার: ৪ কলাম ===== -->
@@ -245,9 +175,6 @@
       <p>📱 <a href="https://wa.me/8801855748441" target="_blank" rel="noopener">01855-748441</a></p>
       <p>🌐 হিমুলিপি</p>
     </div>
-    <div>
-      <strong>সাম্প্রতিক লেখা</strong>
-      <div id="recentPosts"></div>
     </div>
     <div>
       <strong>পড়ুন</strong>
@@ -292,6 +219,6 @@
 <button id="backTop" type="button" aria-label="উপরে যান" hidden>↑</button>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 <script src="poems.js"></script>
-<script src="app.js?v=20261221-white-bg1"></script>
+<script src="app.js?v=20261221-medium1"></script>
 </body>
 </html>

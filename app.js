@@ -78,13 +78,6 @@ async function copyText(text, okMsg) {
 
 /* ---- categories ---- */
 const categories = ["সব", ...new Set(poems.map(p => p.category).filter(Boolean))];
-$("poemCount").textContent = bn(poems.length);
-$("catCount").textContent = bn(Math.max(categories.length - 1, 0));
-const featN = poems.filter(p => p.featured).length;
-if ($("featCount")) $("featCount").textContent = bn(featN);
-if ($("statPoems")) $("statPoems").textContent = bn(poems.length);
-if ($("statCats")) $("statCats").textContent = bn(Math.max(categories.length - 1, 0));
-if ($("statFeat")) $("statFeat").textContent = bn(featN);
 $("year").textContent = bn(new Date().getFullYear());
 
 function renderChips() {
@@ -267,7 +260,7 @@ route();
           aria-label="${esc(c)} বিষয়ের লেখা পড়ুন">
         <span class="cat-ico" aria-hidden="true">${icons[c] || "📜"}</span>
         <strong>${esc(c)}</strong>
-        <small>${bn(n)}টি লেখা এই বিষয়ে পড়ুন, মন ছুঁয়ে যাওয়া শব্দে সাজানো।</small>
+        <small>${bn(n)}টি লেখা</small>
         <span class="more">আরো জানুন</span></button>`;
     }).join("");
     tiles.querySelectorAll(".cat-tile").forEach(t =>
@@ -285,58 +278,6 @@ route();
       c.addEventListener("click", () => openPoem(c.dataset.id, true)));
   }
 
-
-  /* সবুজ সেকশন: বিষয় চেক-তালিকা */
-  const cl = $("checkList");
-  if (cl) {
-    const items = categories.filter(c => c !== "সব")
-      .flatMap(c => [c + " কবিতা", c + " লেখা পড়ুন"]);
-    cl.innerHTML = items.slice(0, 12).map(t =>
-      `<li><button type="button" data-cat="${esc(t.split(" ")[0])}">${esc(t)}</button></li>`).join("");
-    cl.querySelectorAll("button").forEach(b =>
-      b.addEventListener("click", () => {
-        activeCat = b.dataset.cat; render();
-        $("kobita").scrollIntoView({ behavior: "smooth" });
-      }));
-  }
-
-  /* সর্বশেষ লেখা (তারিখ বৃত্ত) + বাছাই করা ছবি + ফুটার সাম্প্রতিক */
-  const byDate = [...poems].sort((a, b) =>
-    String(b.date).localeCompare(String(a.date)));
-  const ll = $("latestList");
-  if (ll) {
-    ll.innerHTML = byDate.slice(0, 2).map(p => {
-      const d = new Date(p.date + "T00:00:00");
-      const day = isNaN(d) ? "—" : bn(d.getDate());
-      const mon = isNaN(d) ? "" :
-        d.toLocaleDateString("bn-BD", { month: "long" });
-      return `<button type="button" class="latest-item" data-id="${esc(p.id)}">
-        <span class="date-badge"><strong>${day}</strong><small>${esc(mon)}</small></span>
-        <span><h3>${esc(p.title)}</h3>
-        <p>✍️ নুস · ${esc(p.category)}${p.sample ? " · নমুনা" : ""}</p>
-        <p>${esc(p.intro || "")}</p></span></button>`;
-    }).join("");
-    ll.querySelectorAll(".latest-item").forEach(c =>
-      c.addEventListener("click", () => openPoem(c.dataset.id, true)));
-  }
-  const shots = $("featuredShots");
-  if (shots) {
-    shots.innerHTML = featList.concat(byDate).filter((p, i, a) =>
-      a.findIndex(x => x.id === p.id) === i).slice(0, 4).map(p =>
-      `<button type="button" class="shot ${coverClass(p)}" data-id="${esc(p.id)}"
-        aria-label="${esc(p.title)} পড়ুন"><span>${esc(p.title)}</span></button>`).join("");
-    shots.querySelectorAll(".shot").forEach(c =>
-      c.addEventListener("click", () => openPoem(c.dataset.id, true)));
-  }
-  const rp = $("recentPosts");
-  if (rp) {
-    rp.innerHTML = byDate.slice(0, 2).map(p =>
-      `<button type="button" class="recent-item" data-id="${esc(p.id)}">
-        <span class="recent-thumb ${coverClass(p)}" aria-hidden="true"></span>
-        <span>${esc(p.title)}<small>${fmtDate(p.date)}</small></span></button>`).join("");
-    rp.querySelectorAll(".recent-item").forEach(c =>
-      c.addEventListener("click", () => openPoem(c.dataset.id, true)));
-  }
 
   /* হিরো উদ্ধৃতি — তারিখ অনুযায়ী বদলায় (নিজস্ব লাইন) */
   const quotes = [
