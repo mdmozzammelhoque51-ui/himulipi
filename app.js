@@ -15,7 +15,7 @@ if (savedTheme) document.documentElement.dataset.theme = savedTheme;
 else if (matchMedia("(prefers-color-scheme: dark)").matches)
   document.documentElement.dataset.theme = "dark";
 function syncThemeBtn() {
-  $("themeBtn").textContent =
+  $("themeIcon").textContent =
     document.documentElement.dataset.theme === "dark" ? "☀️" : "🌙";
 }
 $("themeBtn").addEventListener("click", () => {
@@ -25,6 +25,33 @@ $("themeBtn").addEventListener("click", () => {
   syncThemeBtn();
 });
 syncThemeBtn();
+
+/* ---- top-right three-dot menu ---- */
+(function threeDotMenu() {
+  const btn = $("menuBtn"), menu = $("topMenu");
+  if (!btn || !menu) return;
+  const setOpen = open => {
+    menu.hidden = !open;
+    btn.setAttribute("aria-expanded", String(open));
+    btn.setAttribute("aria-label", open ? "মেনু বন্ধ করুন" : "মেনু খুলুন");
+  };
+  btn.addEventListener("click", e => {
+    e.stopPropagation();
+    setOpen(menu.hidden);
+  });
+  menu.addEventListener("click", e => {
+    if (e.target.closest("a")) setOpen(false);
+  });
+  document.addEventListener("click", e => {
+    if (!menu.hidden && !e.target.closest(".menu-wrap")) setOpen(false);
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && !menu.hidden) {
+      setOpen(false);
+      btn.focus();
+    }
+  });
+})();
 
 /* ---- toast / copy ---- */
 let toastTimer;
@@ -104,7 +131,8 @@ function cardHtml(p) {
   return `<button type="button" class="article-card" data-id="${esc(p.id)}"
       aria-label="${esc(p.title)} পড়ুন">
     <span class="card-cover ${coverClass(p)}" aria-hidden="true">
-      <span class="cover-ico">${catIcons[p.category] || "📜"}</span>
+      <span class="cover-sun"></span>
+      <span class="cover-badge">${catIcons[p.category] || "📜"}</span>
       <span class="cover-letter">${esc(letter)}</span>
     </span>
     <span class="card-body">
@@ -155,7 +183,7 @@ function openPoem(id, push) {
   $("readerMeta").textContent = "✍️ নুস • " + fmtDate(p.date);
   $("readerText").textContent = p.body || "";
   const url = poemUrl(p);
-  const shareText = `${p.title} — হিমুলিপি (Himulipi)\n${url}`;
+  const shareText = `${p.title} — হিমুলিপি\n${url}`;
   $("shareFb").href = "https://www.facebook.com/sharer/sharer.php?u=" +
     encodeURIComponent(url);
   $("shareWa").href = "https://wa.me/?text=" + encodeURIComponent(shareText);
@@ -171,14 +199,14 @@ function openPoem(id, push) {
   $("reader").hidden = false;
   $("reader").scrollTop = 0;
   document.body.style.overflow = "hidden";
-  document.title = p.title + " — হিমুলিপি (Himulipi)";
+  document.title = p.title + " — হিমুলিপি";
   if (push) history.pushState(null, "", "#poem/" + encodeURIComponent(id));
   $("readerClose").focus();
 }
 function closeReader(push) {
   $("reader").hidden = true;
   document.body.style.overflow = "";
-  document.title = "হিমুলিপি (Himulipi) — বাংলা কবিতা ও সাহিত্য";
+  document.title = "হিমুলিপি";
   currentId = null;
   if (push) history.pushState(null, "", "#kobita");
 }
@@ -227,7 +255,7 @@ route();
 (function authorStyle() {
   const icons = { "ইসলামিক": "🌙", "প্রকৃতি": "🌿", "জীবন": "🌅", "ছোট কবিতা": "✨", "আবৃত্তি": "🎙️" };
   const featured = poems.filter(p => p.featured);
-  const featList = (featured.length ? featured : poems).slice(0, 4);
+  const featList = featured.concat(poems.filter(p => !p.featured)).slice(0, 3);
 
   /* বিষয় অনুযায়ী পড়ুন -> ফিল্টার + স্ক্রল */
   const tiles = $("categoryTiles");
@@ -238,7 +266,8 @@ route();
           aria-label="${esc(c)} বিষয়ের লেখা পড়ুন">
         <span class="cat-ico" aria-hidden="true">${icons[c] || "📜"}</span>
         <strong>${esc(c)}</strong>
-        <small>${bn(n)}টি লেখা</small></button>`;
+        <small>${bn(n)}টি লেখা এই বিষয়ে পড়ুন, মন ছুঁয়ে যাওয়া শব্দে সাজানো।</small>
+        <span class="more">আরো জানুন</span></button>`;
     }).join("");
     tiles.querySelectorAll(".cat-tile").forEach(t =>
       t.addEventListener("click", () => {
@@ -252,6 +281,59 @@ route();
   if (fg) {
     fg.innerHTML = featList.map(p => cardHtml(p)).join("");
     fg.querySelectorAll(".article-card").forEach(c =>
+      c.addEventListener("click", () => openPoem(c.dataset.id, true)));
+  }
+
+
+  /* সবুজ সেকশন: বিষয় চেক-তালিকা */
+  const cl = $("checkList");
+  if (cl) {
+    const items = categories.filter(c => c !== "সব")
+      .flatMap(c => [c + " কবিতা", c + " লেখা পড়ুন"]);
+    cl.innerHTML = items.slice(0, 12).map(t =>
+      `<li><button type="button" data-cat="${esc(t.split(" ")[0])}">${esc(t)}</button></li>`).join("");
+    cl.querySelectorAll("button").forEach(b =>
+      b.addEventListener("click", () => {
+        activeCat = b.dataset.cat; render();
+        $("kobita").scrollIntoView({ behavior: "smooth" });
+      }));
+  }
+
+  /* সর্বশেষ লেখা (তারিখ বৃত্ত) + বাছাই করা ছবি + ফুটার সাম্প্রতিক */
+  const byDate = [...poems].sort((a, b) =>
+    String(b.date).localeCompare(String(a.date)));
+  const ll = $("latestList");
+  if (ll) {
+    ll.innerHTML = byDate.slice(0, 2).map(p => {
+      const d = new Date(p.date + "T00:00:00");
+      const day = isNaN(d) ? "—" : bn(d.getDate());
+      const mon = isNaN(d) ? "" :
+        d.toLocaleDateString("bn-BD", { month: "long" });
+      return `<button type="button" class="latest-item" data-id="${esc(p.id)}">
+        <span class="date-badge"><strong>${day}</strong><small>${esc(mon)}</small></span>
+        <span><h3>${esc(p.title)}</h3>
+        <p>✍️ নুস · ${esc(p.category)}${p.sample ? " · নমুনা" : ""}</p>
+        <p>${esc(p.intro || "")}</p></span></button>`;
+    }).join("");
+    ll.querySelectorAll(".latest-item").forEach(c =>
+      c.addEventListener("click", () => openPoem(c.dataset.id, true)));
+  }
+  const shots = $("featuredShots");
+  if (shots) {
+    shots.innerHTML = featList.concat(byDate).filter((p, i, a) =>
+      a.findIndex(x => x.id === p.id) === i).slice(0, 4).map(p =>
+      `<button type="button" class="shot ${coverClass(p)}" data-id="${esc(p.id)}"
+        aria-label="${esc(p.title)} পড়ুন"><span>${esc(p.title)}</span></button>`).join("");
+    shots.querySelectorAll(".shot").forEach(c =>
+      c.addEventListener("click", () => openPoem(c.dataset.id, true)));
+  }
+  const rp = $("recentPosts");
+  if (rp) {
+    rp.innerHTML = byDate.slice(0, 2).map(p =>
+      `<button type="button" class="recent-item" data-id="${esc(p.id)}">
+        <span class="recent-thumb ${coverClass(p)}" aria-hidden="true"></span>
+        <span>${esc(p.title)}<small>${fmtDate(p.date)}</small></span></button>`).join("");
+    rp.querySelectorAll(".recent-item").forEach(c =>
       c.addEventListener("click", () => openPoem(c.dataset.id, true)));
   }
 
