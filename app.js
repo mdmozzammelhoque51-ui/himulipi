@@ -203,3 +203,88 @@ window.addEventListener("hashchange", route);
 
 render();
 route();
+
+/* ===== PREMIUM: dashboard / featured / animation ===== */
+(function premium() {
+  const icons = { "ইসলামিক": "🌙", "প্রকৃতি": "🌿", "জীবন": "🌅", "ছোট কবিতা": "✨", "আবৃত্তি": "🎙️" };
+  const featured = poems.filter(p => p.featured);
+  const featList = (featured.length ? featured : poems).slice(0, 3);
+
+  /* dashboard stats + count-up */
+  function countUp(el, target) {
+    if (!el) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { el.textContent = bn(target); return; }
+    const t0 = performance.now(), dur = 900;
+    (function tick(t) {
+      const k = Math.min(1, (t - t0) / dur);
+      el.textContent = bn(Math.round(target * (1 - Math.pow(1 - k, 3))));
+      if (k < 1) requestAnimationFrame(tick);
+    })(t0);
+  }
+  countUp($("statPoems"), poems.length);
+  countUp($("statCats"), Math.max(categories.length - 1, 0));
+  countUp($("statFeatured"), featured.length);
+
+  /* category tiles -> filter + scroll */
+  const tiles = $("categoryTiles");
+  if (tiles) {
+    tiles.innerHTML = categories.filter(c => c !== "সব").map(c => {
+      const n = poems.filter(p => p.category === c).length;
+      return `<button type="button" class="cat-tile" data-cat="${esc(c)}">
+        <span class="cat-ico" aria-hidden="true">${icons[c] || "📜"}</span>
+        <span>${esc(c)}<small>কবিতা পড়ুন</small></span>
+        <span class="cat-count">${bn(n)}</span></button>`;
+    }).join("");
+    tiles.querySelectorAll(".cat-tile").forEach(t =>
+      t.addEventListener("click", () => {
+        activeCat = t.dataset.cat; render();
+        $("kobita").scrollIntoView({ behavior: "smooth" });
+      }));
+  }
+
+  /* featured cards */
+  const fg = $("featuredGrid");
+  if (fg) {
+    fg.innerHTML = featList.map((p, i) => `
+      <button type="button" class="featured-card fc-grad-${i % 3}" data-id="${esc(p.id)}"
+          aria-label="${esc(p.title)} পড়ুন">
+        <span class="tag">${icons[p.category] || "📜"} ${esc(p.category)}</span>
+        ${p.sample ? '<span class="tag">নমুনা</span>' : ""}
+        <h3>${esc(p.title)}</h3>
+        <p>${esc(p.intro || "")}</p>
+        <span class="read-more">এখনই পড়ুন →</span>
+      </button>`).join("");
+    fg.querySelectorAll(".featured-card").forEach(c =>
+      c.addEventListener("click", () => openPoem(c.dataset.id, true)));
+  }
+
+  /* daily quote rotation */
+  const quotes = [
+    "“শব্দ যখন মন থেকে আসে, কবিতা তখন হৃদয়ে পৌঁছে যায়।”",
+    "“কবিতা মানে অল্প কথায় গভীর অনুভূতি।”",
+    "“যে মন কবিতা পড়ে, সে মন কখনো একা নয়।”",
+    "“ভোরের আলোর মতোই কবিতা মনকে জাগিয়ে তোলে।”"
+  ];
+  const q = $("dailyQuote");
+  if (q) q.textContent = quotes[new Date().getDate() % quotes.length];
+
+  /* reveal on scroll */
+  const io = ("IntersectionObserver" in window)
+    ? new IntersectionObserver(es => es.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      }), { threshold: 0.12 })
+    : null;
+  document.querySelectorAll(".reveal").forEach(el =>
+    io ? io.observe(el) : el.classList.add("in"));
+
+  /* scroll progress + back to top */
+  const bar = $("scrollProgress"), top = $("backTop");
+  addEventListener("scroll", () => {
+    const h = document.documentElement;
+    const max = h.scrollHeight - h.clientHeight;
+    if (bar) bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+    if (top) top.hidden = h.scrollTop < 600;
+  }, { passive: true });
+  if (top) top.addEventListener("click", () =>
+    scrollTo({ top: 0, behavior: "smooth" }));
+})();
