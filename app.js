@@ -133,7 +133,7 @@ function cardHtml(p) {
       <span class="card-meta"><span class="card-cat">${esc(p.category)}</span>${p.sample ? '<span class="sample-tag">নমুনা</span>' : ""}<span>${fmtDate(p.date)}</span></span>
       <h3>${esc(p.title)}</h3>
       <p class="excerpt">${esc(p.intro || "")}</p>
-      <span class="card-foot"><span>✍️ নকিব হাসান</span>
+      <span class="card-foot"><span>✍️ হিমু</span>
         <span class="read-more">পড়ুন →</span></span>
     </span>
   </button>`;
@@ -174,7 +174,7 @@ function openPoem(id, push) {
   currentId = id;
   $("readerCat").textContent = p.category + (p.sample ? " • নমুনা" : "");
   $("readerTitle").textContent = p.title;
-  $("readerMeta").textContent = "✍️ নকিব হাসান • " + fmtDate(p.date);
+  $("readerMeta").textContent = "✍️ হিমু • " + fmtDate(p.date);
   $("readerText").textContent = p.body || "";
   const url = poemUrl(p);
   const shareText = `${p.title} — হিমুলিপি\n${url}`;
@@ -226,7 +226,7 @@ function setReaderSize(d) {
 }
 $("copyPoem").addEventListener("click", () => {
   const p = poems.find(x => x.id === currentId);
-  if (p) copyText(`${p.title}\n— নকিব হাসান\n\n${p.body}\n\n${poemUrl(p)}`,
+  if (p) copyText(`${p.title}\n— হিমু\n\n${p.body}\n\n${poemUrl(p)}`,
     "✅ কবিতা কপি হয়েছে");
 });
 $("copyLink").addEventListener("click", () => {
