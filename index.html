@@ -9,12 +9,12 @@
 <meta property="og:site_name" content="হিমুলিপি">
 <meta property="og:title" content="হিমুলিপি">
 <meta property="og:description" content="শব্দে শব্দে মনের কথা, একেকটা পাতায় লেখা।">
-<meta name="theme-color" content="#075985">
+<meta name="theme-color" content="#0b4d2e">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700;800&family=Baloo+Da+2:wght@600;700;800&family=Galada&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261221-premium-logo1">
+<link rel="stylesheet" href="styles.css?v=20261222-greenhero1">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"হিমুলিপি","alternateName":"Himulipi","inLanguage":"bn"}
 </script>
@@ -23,16 +23,24 @@
 <div id="scrollProgress" aria-hidden="true"></div>
 <a class="skip" href="#main">মূল লেখায় যান</a>
 
-<!-- ===== ১. উপরের নেভ: বাঁয়ে শুধু নাম, ডানে থ্রি-ডট মেনু ===== -->
+<!-- ===== ১. উপরের সাদা বার: বাঁয়ে লোগো+নাম, ডানে নেভ (ডেস্কটপ) / মেনু (মোবাইল) ===== -->
 <header class="topbar">
   <a class="brand" href="#home" aria-label="হিমুলিপি হোম">
     <img class="brand-logo" src="logo.svg" alt="" aria-hidden="true">
-    <span class="brand-text"><strong>হিমুলিপি</strong></span>
+    <span class="brand-text"><strong>হিমুলিপি</strong><small>হিমুর কবিতা</small></span>
   </a>
+  <nav class="desk-nav" aria-label="প্রধান মেনু">
+    <a href="#home">হোম</a>
+    <a href="#featured">বাছাই করা</a>
+    <a href="#kobita">সব কবিতা</a>
+    <a href="#categories">বিষয়</a>
+    <a href="#about">লেখক</a>
+    <a class="desk-cta" href="#kobita">কবিতা পড়ুন</a>
+  </nav>
   <div class="menu-wrap">
     <button id="menuBtn" class="menu-btn" type="button" aria-label="মেনু খুলুন"
       aria-haspopup="true" aria-expanded="false" aria-controls="topMenu">
-      <span aria-hidden="true">⋮</span>
+      <span aria-hidden="true">☰</span>
     </button>
     <nav id="topMenu" class="top-menu" aria-label="প্রধান মেনু" hidden>
       <a href="#home">হোম</a>
@@ -50,21 +58,40 @@
 </header>
 
 <main id="main">
-<!-- ===== ২. হিরো: বাঁয়ে বড় লেখা, ডানে পৃথিবী-গোলক ===== -->
+<!-- ===== ২. হিরো: গাঢ় সবুজ, বড় সাদা শিরোনাম, দুটি বাটন, নিচে-ডানে সোনালি খোলা বই ===== -->
 <section class="hero" id="home" aria-label="হিমুলিপি">
   <div class="hero-inner">
     <div class="hero-text">
-      <p class="hero-kicker">শব্দে শব্দে মনের কথা</p>
-      <h1>মন ছুঁয়ে যাওয়া কবিতা</h1>
-      <p class="hero-sub">পড়ুন, খুঁজুন, শেয়ার করুন।</p>
-      <a class="btn btn-orange" href="#kobita">আরো পড়ুন →</a>
+      <h1>মন ছুঁয়ে যাওয়া<br>কবিতা,<br>হিমুর কলমে</h1>
+      <p class="hero-sub">শব্দে শব্দে মনের কথা — হিমুর ৫৫টি কবিতা এক জায়গায়। পড়ুন, খুঁজুন, প্রিয়জনকে শেয়ার করুন।</p>
+      <div class="hero-btns">
+        <a class="btn btn-gold" href="#kobita">✦ সব কবিতা পড়ুন</a>
+        <a class="btn btn-hero-outline" href="#poem/peye-gele-furabe-na">প্রিয় কবিতাটি পড়ুন</a>
+      </div>
       <figure class="hero-quote">
         <blockquote id="dailyQuote">“যে কথা মনে জমে থাকে, কবিতা তাকে আলোয় আনে।”</blockquote>
-        <figcaption>— আজকের ভাবনা</figcaption>
+        <figcaption>— আজকের ভাবনা · ✍️ হিমু</figcaption>
       </figure>
     </div>
-    <figure class="hero-picture"><img src="literature.svg" alt="খোলা বই, কলমের পালক ও প্রকৃতি — হিমুলিপির সাহিত্য ছবি"></figure>
   </div>
+  <svg class="hero-motif" viewBox="0 0 640 420" aria-hidden="true" focusable="false">
+    <g fill="#f5b921">
+      <rect x="306" y="6" width="26" height="104" rx="13"/>
+      <rect x="150" y="52" width="26" height="104" rx="13" transform="rotate(-38 163 104)"/>
+      <rect x="464" y="52" width="26" height="104" rx="13" transform="rotate(38 477 104)"/>
+      <rect x="38" y="168" width="26" height="104" rx="13" transform="rotate(-72 51 220)"/>
+      <rect x="576" y="168" width="26" height="104" rx="13" transform="rotate(72 589 220)"/>
+    </g>
+    <path d="M320 168c-52-44-132-58-216-40v252c84-18 164-4 216 40 52-44 132-58 216-40V128c-84-18-164-4-216 40Z" fill="#f5b921"/>
+    <path d="M320 168c-52-44-132-58-216-40v252c84-18 164-4 216 40V168Z" fill="#ffc93c"/>
+    <path d="M320 168v252" stroke="#0b4d2e" stroke-width="10"/>
+    <g stroke="#0b4d2e" stroke-width="9" stroke-linecap="round" opacity=".55">
+      <path d="M150 196c44-8 88-4 128 12M150 244c44-8 88-4 128 12M150 292c44-8 88-4 128 12"/>
+      <path d="M362 208c40-16 84-20 128-12M362 256c40-16 84-20 128-12M362 304c40-16 84-20 128-12"/>
+    </g>
+    <path d="M352 44a52 52 0 1 0 34 84 42 42 0 1 1-34-84Z" fill="#ffe9a8"/>
+    <path d="M252 30l7 18 18 7-18 7-7 18-7-18-18-7 18-7Z" fill="#ffe9a8"/>
+  </svg>
 </section>
 
 <!-- ===== ৪\. নীল ব্যান্ড: ৩টি সাদা আইকন-বাক্স ===== -->
