@@ -1,5 +1,7 @@
 "use strict";
-const poems = Array.isArray(window.POEMS) ? window.POEMS : [];
+let poems = Array.isArray(window.POEMS) ? [...window.POEMS] : [];
+let siteSettings = {siteName:"হিমুলিপি",slogan:"শব্দে শব্দে মনের কথা, একেকটা পাতায় লেখা।",author:"হিমু",heroHeadline:"",heroSub:"",heroBg:"",address:"আশুলিয়া, সাভার, ঢাকা"};
+function authorName(){return siteSettings.author||"হিমু";}
 const bn = n => Number(n).toLocaleString("bn-BD");
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c =>
@@ -77,7 +79,7 @@ async function copyText(text, okMsg) {
 }
 
 /* ---- categories ---- */
-const categories = ["সব", ...new Set(poems.map(p => p.category).filter(Boolean))];
+let categories = ["সব", ...new Set(poems.map(p => p.category).filter(Boolean))];
 $("year").textContent = bn(new Date().getFullYear());
 
 function renderChips() {
@@ -125,15 +127,15 @@ function cardHtml(p) {
   return `<button type="button" class="article-card" data-id="${esc(p.id)}"
       aria-label="${esc(p.title)} পড়ুন">
     <span class="card-cover ${coverClass(p)}" aria-hidden="true">
-      <span class="cover-sun"></span>
+      ${p.bg ? `<img class="cover-img" src="${esc(p.bg)}" alt="" loading="lazy">` : ""}
+      <span class="cover-shade"></span>
       <span class="cover-badge">${catIcons[p.category] || "📜"}</span>
-      <span class="cover-letter">${esc(letter)}</span>
     </span>
     <span class="card-body">
       <span class="card-meta"><span class="card-cat">${esc(p.category)}</span>${p.sample ? '<span class="sample-tag">নমুনা</span>' : ""}<span>${fmtDate(p.date)}</span></span>
       <h3>${esc(p.title)}</h3>
       <p class="excerpt">${esc(p.intro || "")}</p>
-      <span class="card-foot"><span>✍️ হিমু</span>
+      <span class="card-foot"><span>✍️ ${esc(authorName())}</span>
         <span class="read-more">পড়ুন →</span></span>
     </span>
   </button>`;
@@ -174,7 +176,8 @@ function openPoem(id, push) {
   currentId = id;
   $("readerCat").textContent = p.category + (p.sample ? " • নমুনা" : "");
   $("readerTitle").textContent = p.title;
-  $("readerMeta").textContent = "✍️ হিমু • " + fmtDate(p.date);
+  $("readerMeta").textContent = "✍️ " + authorName() + " • " + fmtDate(p.date);
+  const rh=$("readerHero"); if(rh){rh.style.backgroundImage=p.bg?`linear-gradient(rgba(6,40,24,.25),rgba(6,40,24,.55)),url("${p.bg}")`:"";rh.hidden=!p.bg;}
   $("readerText").textContent = p.body || "";
   const url = poemUrl(p);
   const shareText = `${p.title} — হিমুলিপি\n${url}`;
@@ -226,7 +229,7 @@ function setReaderSize(d) {
 }
 $("copyPoem").addEventListener("click", () => {
   const p = poems.find(x => x.id === currentId);
-  if (p) copyText(`${p.title}\n— হিমু\n\n${p.body}\n\n${poemUrl(p)}`,
+  if (p) copyText(`${p.title}\n— ${authorName()}\n\n${p.body}\n\n${poemUrl(p)}`,
     "✅ কবিতা কপি হয়েছে");
 });
 $("copyLink").addEventListener("click", () => {
@@ -246,7 +249,7 @@ render();
 route();
 
 /* ===== লেখক-সাইট ধাঁচ: ক্যাটাগরি / বাছাই করা / উদ্ধৃতি / নিউজলেটার ===== */
-(function authorStyle() {
+function renderExtras() {
   const icons = { "ইসলামিক": "🌙", "প্রকৃতি": "🌿", "জীবন": "🌅", "ছোট কবিতা": "✨", "আবৃত্তি": "🎙️" };
   const featured = poems.filter(p => p.featured);
   const featList = featured.concat(poems.filter(p => !p.featured)).slice(0, 3);
@@ -295,7 +298,7 @@ route();
     const msg = $("newsletterMsg"), input = $("newsletterEmail");
     if (localStorage.getItem("himulipi-newsletter"))
       msg.textContent = "✅ আপনার ইমেইল দেওয়া আছে। নতুন লেখা এলে জানানো হবে।";
-    form.addEventListener("submit", e => {
+    if(!form.dataset.bound){form.dataset.bound=1;form.addEventListener("submit", e => {
       e.preventDefault();
       const email = input.value.trim();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
@@ -306,7 +309,7 @@ route();
       msg.textContent = "✅ ধন্যবাদ! নতুন লেখা এলে এই ইমেইলে জানানো হবে।";
       input.value = "";
       toast("✅ ইমেইল সংরক্ষিত হয়েছে");
-    });
+    });}
   }
 
   /* reveal on scroll */
@@ -328,4 +331,45 @@ route();
   }, { passive: true });
   if (top) top.addEventListener("click", () =>
     scrollTo({ top: 0, behavior: "smooth" }));
+}
+renderExtras();
+
+/* ===== Firebase (config থাকলে) : Firestore থেকে কবিতা/সেটিংস ===== */
+function applySettings(){
+  document.querySelectorAll("[data-setting]").forEach(el=>{
+    const v=siteSettings[el.dataset.setting]; if(v) el.textContent=v;
+  });
+  if(siteSettings.siteName) document.title=siteSettings.siteName;
+  if(siteSettings.heroHeadline) $("heroTitle").innerHTML=esc(siteSettings.heroHeadline).replace(/\n/g,"<br>");
+  if(siteSettings.heroSub) $("heroSub").textContent=siteSettings.heroSub;
+  const hero=document.querySelector(".hero");
+  if(hero&&siteSettings.heroBg) hero.style.backgroundImage=
+    `linear-gradient(rgba(6,45,27,.78),rgba(6,45,27,.88)),url("${siteSettings.heroBg}")`;
+  const sub=$("heroSub");
+  if(sub&&!siteSettings.heroSub) sub.textContent=
+    `শব্দে শব্দে মনের কথা — ${authorName()}র ${bn(poems.length)}টি কবিতা এক জায়গায়। পড়ুন, খুঁজুন, প্রিয়জনকে শেয়ার করুন।`;
+}
+function refreshAll(){
+  categories=["সব",...new Set(poems.map(p=>p.category).filter(Boolean))];
+  applySettings(); render(); renderExtras(); route();
+}
+applySettings();
+(function loadFirebase(){
+  const cfg=window.HIMULIPI_FIREBASE_CONFIG; if(!cfg) return;
+  const load=src=>new Promise((res,rej)=>{const s=document.createElement("script");s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s);});
+  (async()=>{
+    try{
+      await load("https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js");
+      await load("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js");
+      firebase.initializeApp(cfg);
+      const db=firebase.firestore();
+      const [ps,ss]=await Promise.all([db.collection("poems").get(),db.collection("settings").doc("site").get()]);
+      if(ss.exists) siteSettings={...siteSettings,...ss.data()};
+      if(!ps.empty){
+        poems=ps.docs.map(d=>({id:d.id,...d.data()}))
+          .sort((a,b)=>(a.order??999)-(b.order??999));
+      }
+      refreshAll();
+    }catch(e){ console.warn("Firebase load failed, using defaults",e); }
+  })();
 })();

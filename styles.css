@@ -214,3 +214,12 @@ html[data-theme="dark"] .topbar{background:#0f1f16;color:#e5f2e9}
 html[data-theme="dark"] .brand-text strong{color:#a7e8c0}
 html[data-theme="dark"] .desk-nav a{color:#d7ecdd}
 html[data-theme="dark"] .menu-btn{color:#a7e8c0}
+
+/* ===== 2026-12-23: প্রতি কবিতার ব্যাকগ্রাউন্ড ছবি ===== */
+.card-cover{position:relative;overflow:hidden}
+.cover-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.cover-shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(6,40,24,.45))}
+.card-cover .cover-badge{position:relative;z-index:2}
+.reader-hero{height:240px;border-radius:18px;background-size:cover;background-position:center;margin:6px 0 18px;box-shadow:0 8px 28px rgba(0,0,0,.18)}
+@media(max-width:640px){.reader-hero{height:180px;border-radius:14px}}
+.hero{background-size:cover;background-position:center}

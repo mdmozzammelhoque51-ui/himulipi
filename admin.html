@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>হিমুলিপি অ্যাডমিন</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"Anek Bangla",sans-serif;background:#f3f7f4;color:#123}
+header{background:#0b4d2e;color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header h1{font-size:1.25rem;margin:0}main{max-width:860px;margin:0 auto;padding:16px}
+.card{background:#fff;border-radius:16px;padding:16px;margin:14px 0;box-shadow:0 2px 12px #0001}
+button{font:inherit;border:0;border-radius:999px;padding:10px 18px;cursor:pointer;font-weight:700}
+.gold{background:#f5b921;color:#231a00}.green{background:#0b7a43;color:#fff}.red{background:#c0392b;color:#fff}
+.ghost{background:#e8f1ea;color:#0b4d2e}button:disabled{opacity:.5}
+label{display:block;font-weight:700;margin:12px 0 4px}
+input,textarea,select{width:100%;font:inherit;padding:11px;border:1.5px solid #c9d8cc;border-radius:10px;background:#fff}
+textarea{min-height:180px;line-height:1.7}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.row{grid-template-columns:1fr}}
+.poem-item{display:flex;gap:12px;align-items:center;padding:10px;border:1px solid #e2ece4;border-radius:12px;margin:8px 0;background:#fff;width:100%;text-align:left}
+.poem-item img{width:64px;height:48px;object-fit:cover;border-radius:8px;background:#dce}
+.poem-item small{color:#567}.msg{padding:12px;border-radius:12px;background:#fff3cd;margin:12px 0}
+.ok{background:#d9f2e2}.err{background:#fbe0dc}img.preview{width:100%;max-height:220px;object-fit:cover;border-radius:12px;margin-top:8px}
+.check{display:flex;gap:8px;align-items:center;font-weight:700}.check input{width:auto}
+</style>
+</head>
+<body>
+<header><h1>✍️ হিমুলিপি অ্যাডমিন</h1><a href="index.html" style="color:#ffe9a8">সাইট দেখুন →</a></header>
+<main>
+<div id="msg" class="msg">লোড হচ্ছে…</div>
+<section class="card" id="loginCard">
+  <h2>লগইন</h2>
+  <p>শুধু আপনার Gmail (<b>mdmozzammelhoque51@gmail.com</b>) দিয়ে লগইন করলেই এডিট করা যাবে।</p>
+  <button class="gold" id="loginBtn" type="button">Google দিয়ে লগইন করুন</button>
+  <button class="ghost" id="logoutBtn" type="button" hidden>লগআউট</button>
+  <p id="who"></p>
+</section>
+<div id="panel" hidden>
+<section class="card">
+  <h2>প্রথমবার সেটআপ</h2>
+  <p>সাইটের বর্তমান ৫৫টি কবিতা Firebase-এ তুলতে একবার এই বাটনে চাপ দিন। এরপর সব এডিট এখান থেকেই হবে।</p>
+  <button class="green" id="seedBtn" type="button">৫৫টি কবিতা Firebase-এ তুলুন</button>
+</section>
+<section class="card">
+  <h2>সাইট সেটিংস</h2>
+  <label>সাইটের নাম</label><input id="s_siteName">
+  <label>স্লোগান</label><input id="s_slogan">
+  <label>লেখকের নাম</label><input id="s_author">
+  <label>প্রথম পেজের বড় শিরোনাম (নতুন লাইনের জন্য Enter)</label><textarea id="s_heroHeadline" style="min-height:90px"></textarea>
+  <label>শিরোনামের নিচের লেখা</label><textarea id="s_heroSub" style="min-height:80px"></textarea>
+  <label>প্রথম পেজের ব্যাকগ্রাউন্ড ছবির লিংক</label><input id="s_heroBg" placeholder="https://…">
+  <label>অথবা ছবি আপলোড করুন</label><input id="s_heroBgFile" type="file" accept="image/*">
+  <img class="preview" id="s_heroBgPreview" alt="">
+  <label>ঠিকানা</label><input id="s_address">
+  <p><button class="gold" id="saveSettings" type="button">সেটিংস সেভ করুন</button></p>
+</section>
+<section class="card">
+  <h2>কবিতা</h2>
+  <button class="gold" id="newPoem" type="button">＋ নতুন কবিতা যোগ করুন</button>
+  <label>খুঁজুন</label><input id="search" placeholder="কবিতার নাম লিখুন…">
+  <div id="poemList"></div>
+</section>
+<section class="card" id="editor" hidden>
+  <h2 id="editorTitle">কবিতা এডিট</h2>
+  <input type="hidden" id="p_id">
+  <label>শিরোনাম *</label><input id="p_title">
+  <div class="row">
+    <div><label>বিষয়</label><input id="p_category" list="cats"><datalist id="cats"></datalist></div>
+    <div><label>তারিখ</label><input id="p_date" type="date"></div>
+  </div>
+  <label>ছোট পরিচিতি (কার্ডে দেখাবে)</label><input id="p_intro">
+  <label>কবিতা *</label><textarea id="p_body"></textarea>
+  <label>ব্যাকগ্রাউন্ড ছবির লিংক</label><input id="p_bg" placeholder="https://…">
+  <label>অথবা ছবি আপলোড করুন</label><input id="p_bgFile" type="file" accept="image/*">
+  <img class="preview" id="p_bgPreview" alt="">
+  <div class="row">
+    <div><label>ক্রম (ছোট সংখ্যা আগে)</label><input id="p_order" type="number"></div>
+    <div><label class="check" style="margin-top:38px"><input id="p_featured" type="checkbox"> বাছাই করা কবিতা</label></div>
+  </div>
+  <p style="display:flex;gap:10px;flex-wrap:wrap">
+    <button class="gold" id="savePoem" type="button">সেভ করুন</button>
+    <button class="red" id="deletePoem" type="button">মুছে ফেলুন</button>
+    <button class="ghost" id="cancelEdit" type="button">বাতিল</button>
+  </p>
+</section>
+</div>
+</main>
+<script src="firebase-config.js"></script>
+<script src="poems.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const ADMIN=window.HIMULIPI_ADMIN_EMAIL;
+const cfg=window.HIMULIPI_FIREBASE_CONFIG;
+let db=null,poems=[],settings={};
+const DEFAULT_SETTINGS={siteName:"হিমুলিপি",slogan:"শব্দে শব্দে মনের কথা, একেকটা পাতায় লেখা।",author:"হিমু",
+ heroHeadline:"মন ছুঁয়ে যাওয়া\nকবিতা,\nহিমুর কলমে",
+ heroSub:"শব্দে শব্দে মনের কথা — হিমুর কবিতা এক জায়গায়। পড়ুন, খুঁজুন, প্রিয়জনকে শেয়ার করুন।",
+ heroBg:"",address:"আশুলিয়া, সাভার, ঢাকা"};
+function msg(t,cls){const m=$("msg");m.textContent=t;m.className="msg "+(cls||"");}
+if(!cfg){msg("Firebase এখনো সেট করা হয়নি। firebase-config.js-এ config বসালে লগইন চালু হবে।","err");$("loginBtn").disabled=true;}
+else{
+ firebase.initializeApp(cfg);db=firebase.firestore();
+ firebase.auth().onAuthStateChanged(async user=>{
+   if(user&&user.email===ADMIN){
+     $("who").textContent="লগইন: "+user.email;$("loginBtn").hidden=true;$("logoutBtn").hidden=false;
+     $("panel").hidden=false;msg("স্বাগতম! এখন সবকিছু এডিট করতে পারবেন।","ok");await loadAll();
+   }else{
+     if(user){msg("এই Gmail দিয়ে এডিট করা যাবে না। শুধু "+ADMIN+" পারবে।","err");await firebase.auth().signOut();}
+     else msg("এডিট করতে Google দিয়ে লগইন করুন।");
+     $("panel").hidden=true;$("loginBtn").hidden=false;$("logoutBtn").hidden=true;$("who").textContent="";
+   }
+ });
+}
+$("loginBtn").onclick=async()=>{try{await firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider());}
+ catch(e){msg("লগইন হয়নি: "+e.message,"err");}};
+$("logoutBtn").onclick=()=>firebase.auth().signOut();
+async function loadAll(){
+ const [ps,ss]=await Promise.all([db.collection("poems").get(),db.collection("settings").doc("site").get()]);
+ poems=ps.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.order??999)-(b.order??999));
+ settings={...DEFAULT_SETTINGS,...(ss.exists?ss.data():{})};
+ fillSettings();renderList();
+ if(!poems.length)msg("Firebase-এ এখনো কবিতা নেই। উপরের ‘৫৫টি কবিতা Firebase-এ তুলুন’ বাটনে চাপ দিন।");
+}
+$("seedBtn").onclick=async()=>{
+ if(!confirm("বর্তমান ৫৫টি কবিতা Firebase-এ তোলা হবে। আগে থাকলে সেগুলো বদলে যাবে। ঠিক আছে?"))return;
+ $("seedBtn").disabled=true;
+ try{
+  const batch=db.batch();
+  (window.POEMS||[]).forEach((p,i)=>batch.set(db.collection("poems").doc(p.id),{...p,order:p.order??i}));
+  batch.set(db.collection("settings").doc("site"),{...DEFAULT_SETTINGS,...settings},{merge:true});
+  await batch.commit();msg("✅ ৫৫টি কবিতা Firebase-এ উঠেছে। এখন এডিট করুন।","ok");await loadAll();
+ }catch(e){msg("তোলা যায়নি: "+e.message,"err");}
+ $("seedBtn").disabled=false;
+};
+function fillSettings(){
+ for(const k of Object.keys(DEFAULT_SETTINGS))$("s_"+k).value=settings[k]||"";
+ $("s_heroBgPreview").src=settings.heroBg||"";$("s_heroBgPreview").style.display=settings.heroBg?"":"none";
+}
+$("s_heroBg").oninput=e=>{$("s_heroBgPreview").src=e.target.value;$("s_heroBgPreview").style.display=e.target.value?"":"none";};
+$("saveSettings").onclick=async()=>{
+ const data={};for(const k of Object.keys(DEFAULT_SETTINGS))data[k]=$("s_"+k).value.trim();
+ try{await db.collection("settings").doc("site").set(data,{merge:true});settings=data;msg("✅ সেটিংস সেভ হয়েছে। সাইটে দেখতে পেজ রিফ্রেশ করুন।","ok");}
+ catch(e){msg("সেভ হয়নি: "+e.message,"err");}
+};
+function renderList(){
+ const q=$("search").value.trim();
+ $("cats").innerHTML=[...new Set(poems.map(p=>p.category).filter(Boolean))].map(c=>`<option value="${c}">`).join("");
+ $("poemList").innerHTML=poems.filter(p=>!q||(p.title||"").includes(q)).map(p=>
+  `<button type="button" class="poem-item" data-id="${p.id}"><img src="${p.bg||""}" alt=""><span><b>${p.title||""}</b><br><small>${p.category||""} · ${p.date||""}${p.featured?" · ⭐ বাছাই করা":""}</small></span></button>`).join("")
+  ||"<p>কোনো কবিতা পাওয়া যায়নি।</p>";
+ document.querySelectorAll(".poem-item").forEach(b=>b.onclick=()=>edit(poems.find(p=>p.id===b.dataset.id)));
+}
+$("search").oninput=renderList;
+function edit(p){
+ if(!p)return;$("editor").hidden=false;$("editorTitle").textContent="কবিতা এডিট: "+(p.title||"");
+ $("p_id").value=p.id||"";$("p_title").value=p.title||"";$("p_category").value=p.category||"প্রেম";
+ $("p_date").value=p.date||new Date().toISOString().slice(0,10);$("p_intro").value=p.intro||"";
+ $("p_body").value=p.body||"";$("p_bg").value=(p.bg||"").startsWith("data:")?"":(p.bg||"");
+ $("p_bg").dataset.dataurl=(p.bg||"").startsWith("data:")?p.bg:"";
+ $("p_bgPreview").src=p.bg||"";$("p_bgPreview").style.display=p.bg?"":"none";
+ $("p_order").value=p.order??poems.length;$("p_featured").checked=!!p.featured;
+ $("deletePoem").style.display=p.id?"":"none";
+ $("editor").scrollIntoView({behavior:"smooth"});
+}
+$("newPoem").onclick=()=>edit({id:"",title:"",category:"প্রেম",date:new Date().toISOString().slice(0,10),body:"",bg:"",order:poems.length});
+$("cancelEdit").onclick=()=>{$("editor").hidden=true;};
+$("p_bg").oninput=e=>{e.target.dataset.dataurl="";$("p_bgPreview").src=e.target.value;$("p_bgPreview").style.display=e.target.value?"":"none";};
+$("savePoem").onclick=async()=>{
+ const title=$("p_title").value.trim(),body=$("p_body").value.trim();
+ if(!title||!body){msg("শিরোনাম আর কবিতা লিখতেই হবে।","err");return;}
+ const id=$("p_id").value||("poem-"+Date.now().toString(36));
+ const data={id,title,body,category:$("p_category").value.trim()||"প্রেম",
+  date:$("p_date").value,intro:$("p_intro").value.trim()||body.split("\n")[0],
+  bg:$("p_bg").dataset.dataurl||$("p_bg").value.trim(),
+  order:Number($("p_order").value)||0,featured:$("p_featured").checked,author:settings.author||"হিমু"};
+ try{await db.collection("poems").doc(id).set(data,{merge:true});
+  msg("✅ ‘"+title+"’ সেভ হয়েছে।","ok");$("editor").hidden=true;await loadAll();}
+ catch(e){msg("সেভ হয়নি: "+e.message,"err");}
+};
+$("deletePoem").onclick=async()=>{
+ const id=$("p_id").value;if(!id)return;
+ if(!confirm("‘"+$("p_title").value+"’ কবিতাটা সত্যিই মুছে ফেলবেন?"))return;
+ try{await db.collection("poems").doc(id).delete();msg("✅ কবিতা মুছে ফেলা হয়েছে।","ok");
+  $("editor").hidden=true;await loadAll();}
+ catch(e){msg("মোছা যায়নি: "+e.message,"err");}
+};
+function compress(file,cb){
+ const img=new Image(),url=URL.createObjectURL(file);
+ img.onload=()=>{let w=img.width,h=img.height;const max=1200;
+  if(w>max){h=Math.round(h*max/w);w=max;}
+  const c=document.createElement("canvas");c.width=w;c.height=h;
+  c.getContext("2d").drawImage(img,0,0,w,h);URL.revokeObjectURL(url);
+  let q=.82,out=c.toDataURL("image/jpeg",q);
+  while(out.length>800*1024&&q>.35){q-=.12;out=c.toDataURL("image/jpeg",q);}
+  cb(out);};
+ img.src=url;
+}
+$("p_bgFile").onchange=e=>{const f=e.target.files[0];if(!f)return;
+ compress(f,d=>{$("p_bg").value="";$("p_bg").dataset.dataurl=d;$("p_bgPreview").src=d;$("p_bgPreview").style.display="";msg("ছবি তৈরি। এখন ‘সেভ করুন’ চাপ দিন।","ok");});};
+$("s_heroBgFile").onchange=e=>{const f=e.target.files[0];if(!f)return;
+ compress(f,d=>{$("s_heroBg").value=d;$("s_heroBgPreview").src=d;$("s_heroBgPreview").style.display="";msg("ছবি তৈরি। এখন ‘সেটিংস সেভ করুন’ চাপ দিন।","ok");});};
+</script>
+</body>
+</html>

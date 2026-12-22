@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700;800&family=Baloo+Da+2:wght@600;700;800&family=Galada&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261222-greenhero1">
+<link rel="stylesheet" href="styles.css?v=20261223-admin1">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"হিমুলিপি","alternateName":"Himulipi","inLanguage":"bn"}
 </script>
@@ -27,7 +27,7 @@
 <header class="topbar">
   <a class="brand" href="#home" aria-label="হিমুলিপি হোম">
     <img class="brand-logo" src="logo.svg" alt="" aria-hidden="true">
-    <span class="brand-text"><strong>হিমুলিপি</strong><small>হিমুর কবিতা</small></span>
+    <span class="brand-text"><strong data-setting="siteName">হিমুলিপি</strong><small><span data-setting="author">হিমু</span>র কবিতা</small></span>
   </a>
   <nav class="desk-nav" aria-label="প্রধান মেনু">
     <a href="#home">হোম</a>
@@ -49,6 +49,7 @@
       <a href="#categories">বিষয়</a>
       <a href="#about">লেখক</a>
       <a href="#newsletter">যোগাযোগ</a>
+      <a href="admin.html">✍️ অ্যাডমিন (এডিট)</a>
       <button id="themeBtn" class="menu-theme" type="button">
         <span id="themeIcon" aria-hidden="true">🌙</span>
         <span>ডার্ক / লাইট মোড</span>
@@ -62,8 +63,8 @@
 <section class="hero" id="home" aria-label="হিমুলিপি">
   <div class="hero-inner">
     <div class="hero-text">
-      <h1>মন ছুঁয়ে যাওয়া<br>কবিতা,<br>হিমুর কলমে</h1>
-      <p class="hero-sub">শব্দে শব্দে মনের কথা — হিমুর ৫৫টি কবিতা এক জায়গায়। পড়ুন, খুঁজুন, প্রিয়জনকে শেয়ার করুন।</p>
+      <h1 id="heroTitle">মন ছুঁয়ে যাওয়া<br>কবিতা,<br>হিমুর কলমে</h1>
+      <p class="hero-sub" id="heroSub">শব্দে শব্দে মনের কথা — হিমুর ৫৫টি কবিতা এক জায়গায়। পড়ুন, খুঁজুন, প্রিয়জনকে শেয়ার করুন।</p>
       <div class="hero-btns">
         <a class="btn btn-gold" href="#kobita">✦ সব কবিতা পড়ুন</a>
         <a class="btn btn-hero-outline" href="#poem/peye-gele-furabe-na">প্রিয় কবিতাটি পড়ুন</a>
@@ -141,14 +142,14 @@
   <div class="about-grid">
     <div class="about-visual" aria-hidden="true">
       <img class="about-logo" src="logo.svg" alt="" aria-hidden="true">
-      <span class="about-name">হিমু</span>
+      <span class="about-name" data-setting="author">হিমু</span>
       <span class="about-role">কবি · হিমুলিপির লেখক</span>
-      <span class="about-role">📍 আশুলিয়া, সাভার, ঢাকা</span>
+      <span class="about-role">📍 <span data-setting="address">আশুলিয়া, সাভার, ঢাকা</span></span>
     </div>
     <div class="about-text">
       <h2 id="aboutTitle" class="left-title">লেখক পরিচিতি</h2>
       <span class="rule left" aria-hidden="true"></span>
-      <p>আসসালামু আলাইকুম, আমি <strong>হিমু</strong>। নিজের কবিতা এখানে সাজিয়ে রাখি — পড়ুন ও শেয়ার করুন।</p>
+      <p>আসসালামু আলাইকুম, আমি <strong data-setting="author">হিমু</strong>। নিজের কবিতা এখানে সাজিয়ে রাখি — পড়ুন ও শেয়ার করুন।</p>
       <div class="about-actions">
         <a class="btn btn-green" href="#kobita">আমার লেখা পড়ুন</a>
         <a class="btn btn-outline" href="https://facebook.com/SunnahGraphyofficial" target="_blank" rel="noopener">Facebook পেজ</a>
@@ -169,7 +170,7 @@
   </form>
   <p id="newsletterMsg" class="newsletter-msg" role="status"></p>
   <p class="newsletter-note">ইমেইল এই ব্রাউজারেই থাকবে।</p>
-  <p class="newsletter-note">📍 আশুলিয়া, সাভার, ঢাকা</p>
+  <p class="newsletter-note">📍 <span data-setting="address">আশুলিয়া, সাভার, ঢাকা</span></p>
   <div class="contact-actions"><button class="btn btn-white" id="copySiteLink" type="button">🔗 লিংক কপি</button></div>
 </section>
 
@@ -180,15 +181,15 @@
   <div class="footer-grid">
     <div>
       <p class="footer-brand"><img class="brand-logo" src="logo.svg" alt="" aria-hidden="true"> হিমুলিপি</p>
-      <p>শব্দে শব্দে মনের কথা, একেকটা পাতায় লেখা।</p>
+      <p data-setting="slogan">শব্দে শব্দে মনের কথা, একেকটা পাতায় লেখা।</p>
       <p class="socials">
         <a href="https://facebook.com/SunnahGraphyofficial" target="_blank" rel="noopener" aria-label="Facebook">f</a>
         </p>
     </div>
     <div>
       <strong>লেখক</strong>
-      <p>✍️ হিমু</p>
-      <p>📍 আশুলিয়া, সাভার, ঢাকা</p>
+      <p>✍️ <span data-setting="author">হিমু</span></p>
+      <p>📍 <span data-setting="address">আশুলিয়া, সাভার, ঢাকা</span></p>
       <p>🌐 হিমুলিপি</p>
     </div>
     <div>
@@ -201,7 +202,7 @@
       </nav>
     </div>
   </div>
-  <p class="footer-copy"><small>© <span id="year"></span> হিমু · হিমুলিপি। কবিতা শেয়ার করলে লেখকের নামসহ শেয়ার করুন।</small></p>
+  <p class="footer-copy"><small>© <span id="year"></span> <span data-setting="author">হিমু</span> · <span data-setting="siteName">হিমুলিপি</span>। কবিতা শেয়ার করলে লেখকের নামসহ শেয়ার করুন।</small></p>
 </footer>
 
 <div id="reader" class="reader" role="dialog" aria-modal="true" aria-labelledby="readerTitle" hidden>
@@ -214,6 +215,7 @@
     </div>
   </div>
   <article class="reader-body">
+    <div id="readerHero" class="reader-hero" aria-hidden="true"></div>
     <h2 id="readerTitle"></h2>
     <p id="readerMeta" class="reader-meta"></p>
     <div id="readerText" class="reader-text"></div>
@@ -233,7 +235,8 @@
 </div>
 <button id="backTop" type="button" aria-label="উপরে যান" hidden>↑</button>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
-<script src="poems.js?v=20261221-fbpoems1"></script>
-<script src="app.js?v=20261221-premium-logo1"></script>
+<script src="firebase-config.js?v=20261223-admin1"></script>
+<script src="poems.js?v=20261223-bg1"></script>
+<script src="app.js?v=20261223-admin1"></script>
 </body>
 </html>
