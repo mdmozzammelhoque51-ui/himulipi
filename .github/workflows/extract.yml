@@ -1,4 +1,4 @@
-name: Extract category pages
+name: Extract poem
 on:
   workflow_dispatch:
 permissions:
@@ -8,22 +8,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Unzip category pages
+      - name: Unzip poem
         run: |
-          unzip -l himulipi-category-pages.zip | head -80
-          unzip -o himulipi-category-pages.zip
-          ls category | head -20
-          ls category | wc -l
+          unzip -l himulipi-shit-eseche.zip | head -80
+          unzip -o himulipi-shit-eseche.zip
+          ls -R poem category | head -100
           grep -c "<loc>" sitemap.xml || true
-          rm -rf himulipi-category-pages.zip himulipi-category-pages extracted
+          grep shit-eseche sitemap.xml || true
       - name: Commit extracted files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add category sitemap.xml
-          git rm --cached himulipi-category-pages.zip 2>/dev/null || true
-          rm -f himulipi-category-pages.zip
+          rm -f himulipi-shit-eseche.zip
+          git add poems.js poem/shit-eseche.html category sitemap.xml admin.html
           git add -A
           git status --short | head -80
-          git commit -m "Category pages for search" || echo "nothing to commit"
+          git commit -m "New poem: Shit Eseche" || echo "nothing to commit"
           git push
