@@ -1,0 +1,31 @@
+name: Extract poem pages
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip poem pages
+        run: |
+          unzip -l himulipi-poem-pages.zip | head -80
+          unzip -o himulipi-poem-pages.zip
+          if [ -d himulipi-poem-pages/poem ]; then cp -r himulipi-poem-pages/poem/. poem/ 2>/dev/null || (mkdir -p poem && cp -r himulipi-poem-pages/poem/. poem/); fi
+          if [ -f himulipi-poem-pages/sitemap.xml ]; then cp himulipi-poem-pages/sitemap.xml sitemap.xml; fi
+          ls poem | head -20
+          ls poem | wc -l
+          grep -c "<loc>" sitemap.xml || true
+          rm -rf himulipi-poem-pages.zip himulipi-poem-pages extracted
+      - name: Commit extracted files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add poem sitemap.xml
+          git rm --cached himulipi-poem-pages.zip 2>/dev/null || true
+          rm -f himulipi-poem-pages.zip
+          git add -A
+          git status --short | head -80
+          git commit -m "Poem pages for search" || echo "nothing to commit"
+          git push
