@@ -13,8 +13,8 @@
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700;800&family=Baloo+Da+2:wght@600;700;800&family=Galada&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261223-admin1">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700;800&family=Baloo+Da+2:wght@600;700;800&family=Galada&family=Noto+Serif+Bengali:wght@700;800;900&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=20261223-catbg1">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"হিমুলিপি","alternateName":"Himulipi","inLanguage":"bn"}
 </script>
@@ -26,8 +26,19 @@
 <!-- ===== ১. উপরের সাদা বার: বাঁয়ে লোগো+নাম, ডানে নেভ (ডেস্কটপ) / মেনু (মোবাইল) ===== -->
 <header class="topbar">
   <a class="brand" href="#home" aria-label="হিমুলিপি হোম">
-    <img class="brand-logo" src="logo.svg" alt="" aria-hidden="true">
-    <span class="brand-text"><strong data-setting="siteName">হিমুলিপি</strong><small><span data-setting="author">হিমু</span>র কবিতা</small></span>
+    <svg class="brand-mark-svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+      <defs><linearGradient id="bmBg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#0e5a36"/><stop offset="1" stop-color="#083d24"/>
+      </linearGradient></defs>
+      <rect x="2" y="2" width="60" height="60" rx="17" fill="url(#bmBg)"/>
+      <rect x="2" y="2" width="60" height="60" rx="17" fill="none" stroke="#f5b921" stroke-width="2" opacity=".65"/>
+      <path d="M32 24c-4.5-3.8-11-4.8-17.5-3.4v21c6.5-1.4 13-.4 17.5 3.4 4.5-3.8 11-4.8 17.5-3.4v-21C43 19.2 36.5 20.2 32 24Z" fill="#f5b921"/>
+      <path d="M32 24c-4.5-3.8-11-4.8-17.5-3.4v21c6.5-1.4 13-.4 17.5 3.4Z" fill="#ffc93c"/>
+      <path d="M32 24v21" stroke="#083d24" stroke-width="2.4"/>
+      <path d="M45 8c1.2 7.5-3 14.5-10.5 18 7.5 1 14.5-3.5 16.5-10.5C52 11 49.5 8.2 45 8Z" fill="#ffffff"/>
+      <path d="M45.5 9.5c-2 5.5-5.5 10.5-11 16" stroke="#0b4d2e" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    </svg>
+    <span class="brand-text"><strong class="wordmark" data-setting="siteName"><span class="wm-a">হিমু</span><span class="wm-b">লিপি</span></strong><small><span data-setting="author">হিমু</span>র কবিতা</small></span>
   </a>
   <nav class="desk-nav" aria-label="প্রধান মেনু">
     <a href="#home">হোম</a>
@@ -63,7 +74,7 @@
 <section class="hero" id="home" aria-label="হিমুলিপি">
   <div class="hero-inner">
     <div class="hero-text">
-      <h1 id="heroTitle">মন ছুঁয়ে যাওয়া<br>কবিতা,<br>হিমুর কলমে</h1>
+      <h1 id="heroTitle">মন ছুঁয়ে যাওয়া<br><span class="hero-accent">কবিতা,</span><br>হিমুর <span class="hero-under">কলমে</span></h1>
       <p class="hero-sub" id="heroSub">শব্দে শব্দে মনের কথা — হিমুর ৫৫টি কবিতা এক জায়গায়। পড়ুন, খুঁজুন, প্রিয়জনকে শেয়ার করুন।</p>
       <div class="hero-btns">
         <a class="btn btn-gold" href="#kobita">✦ সব কবিতা পড়ুন</a>
@@ -237,6 +248,6 @@
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 <script src="firebase-config.js?v=20261223-admin1"></script>
 <script src="poems.js?v=20261223-bg1"></script>
-<script src="app.js?v=20261223-admin1"></script>
+<script src="app.js?v=20261223-catbg1"></script>
 </body>
 </html>

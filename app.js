@@ -250,7 +250,17 @@ route();
 
 /* ===== লেখক-সাইট ধাঁচ: ক্যাটাগরি / বাছাই করা / উদ্ধৃতি / নিউজলেটার ===== */
 function renderExtras() {
-  const icons = { "ইসলামিক": "🌙", "প্রকৃতি": "🌿", "জীবন": "🌅", "ছোট কবিতা": "✨", "আবৃত্তি": "🎙️" };
+  const icons = { "প্রেম": "💛", "জীবন": "🌅", "প্রকৃতি": "🌿", "প্রতিবাদ": "✊", "স্মৃতি": "🕯️", "ইসলামিক": "🌙", "সাহিত্য": "📚", "ছোট কবিতা": "✨", "আবৃত্তি": "🎙️" };
+  const catBg = {
+    "প্রেম": "https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=1200&q=80&auto=format&fit=crop",
+    "জীবন": "https://images.unsplash.com/photo-1490730141103-6cac27aaab94?w=1200&q=80&auto=format&fit=crop",
+    "প্রকৃতি": "https://images.unsplash.com/photo-1502082553048-f009c37129b9?w=1200&q=80&auto=format&fit=crop",
+    "প্রতিবাদ": "https://images.unsplash.com/photo-1591848478625-de43268e6fb8?w=1200&q=80&auto=format&fit=crop",
+    "স্মৃতি": "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=1200&q=80&auto=format&fit=crop",
+    "ইসলামিক": "https://images.unsplash.com/photo-1519817650390-64a93db51149?w=1200&q=80&auto=format&fit=crop",
+    "সাহিত্য": "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=1200&q=80&auto=format&fit=crop",
+    "আবৃত্তি": "https://images.unsplash.com/photo-1478737270239-2f02b77fc618?w=1200&q=80&auto=format&fit=crop"
+  };
   const featured = poems.filter(p => p.featured);
   const featList = featured.concat(poems.filter(p => !p.featured)).slice(0, 3);
 
@@ -259,7 +269,9 @@ function renderExtras() {
   if (tiles) {
     tiles.innerHTML = categories.filter(c => c !== "সব").map(c => {
       const n = poems.filter(p => p.category === c).length;
+      const bg = catBg[c] || (poems.find(p => p.category === c && p.bg) || {}).bg || "";
       return `<button type="button" class="cat-tile" data-cat="${esc(c)}"
+          style="background-image:linear-gradient(180deg,rgba(6,40,24,.08) 30%,rgba(6,40,24,.82) 100%),url('${bg}')"
           aria-label="${esc(c)} বিষয়ের লেখা পড়ুন">
         <span class="cat-ico" aria-hidden="true">${icons[c] || "📜"}</span>
         <strong>${esc(c)}</strong>
@@ -337,7 +349,10 @@ renderExtras();
 /* ===== Firebase (config থাকলে) : Firestore থেকে কবিতা/সেটিংস ===== */
 function applySettings(){
   document.querySelectorAll("[data-setting]").forEach(el=>{
-    const v=siteSettings[el.dataset.setting]; if(v) el.textContent=v;
+    const v=siteSettings[el.dataset.setting]; if(!v) return;
+    if(el.classList.contains("wordmark")&&v==="হিমুলিপি"){
+      el.innerHTML='<span class="wm-a">হিমু</span><span class="wm-b">লিপি</span>';
+    } else el.textContent=v;
   });
   if(siteSettings.siteName) document.title=siteSettings.siteName;
   if(siteSettings.heroHeadline) $("heroTitle").innerHTML=esc(siteSettings.heroHeadline).replace(/\n/g,"<br>");

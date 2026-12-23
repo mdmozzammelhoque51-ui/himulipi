@@ -223,3 +223,35 @@ html[data-theme="dark"] .menu-btn{color:#a7e8c0}
 .reader-hero{height:240px;border-radius:18px;background-size:cover;background-position:center;margin:6px 0 18px;box-shadow:0 8px 28px rgba(0,0,0,.18)}
 @media(max-width:640px){.reader-hero{height:180px;border-radius:14px}}
 .hero{background-size:cover;background-position:center}
+
+/* ===== 2026-12-23: টাইপোগ্রাফি লোগো + সেরিফ হিরো শিরোনাম ===== */
+.brand{gap:12px}
+.brand-mark-svg{width:50px;height:50px;flex:none;filter:drop-shadow(0 5px 12px rgba(11,77,46,.35))}
+.brand-text{line-height:1}
+.brand-text .wordmark{font-family:"Baloo Da 2","Anek Bangla",sans-serif;font-weight:800;font-size:2rem;letter-spacing:.01em}
+.wordmark .wm-a{color:var(--deep-green)}
+.wordmark .wm-b{background:linear-gradient(120deg,#d9940d,#f5b921 55%,#b97a06);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand-text small{margin-top:3px;color:#7a8b7f;font-family:"Anek Bangla",sans-serif;font-weight:700;font-size:.7rem;letter-spacing:.34em;text-transform:uppercase}
+.hero h1{font-family:"Noto Serif Bengali","Tiro Bangla",serif;font-weight:900;font-size:clamp(2.9rem,6.6vw,5rem);line-height:1.22;letter-spacing:0;text-shadow:0 3px 22px rgba(0,0,0,.28)}
+.hero h1 .hero-accent{color:#ffc93c}
+.hero h1 .hero-under{background:linear-gradient(transparent 82%,rgba(245,185,33,.85) 82%,rgba(245,185,33,.85) 94%,transparent 94%);padding:0 .06em}
+.footer-brand{font-family:"Baloo Da 2","Anek Bangla",sans-serif;font-weight:800}
+@media(max-width:900px){
+  .brand-mark-svg{width:44px;height:44px}
+  .brand-text .wordmark{font-size:1.72rem}
+  .brand-text small{letter-spacing:.26em;font-size:.64rem}
+  .hero h1{font-size:clamp(2.55rem,11.5vw,3.4rem);line-height:1.26}
+}
+html[data-theme="dark"] .wordmark .wm-a{color:#a7e8c0}
+html[data-theme="dark"] .brand-text small{color:#9db8a8}
+
+/* ===== 2026-12-23: বিষয় কার্ডে ব্যাকগ্রাউন্ড ছবি ===== */
+.band-grid{grid-template-columns:repeat(4,1fr);gap:20px}
+.cat-tile{min-height:230px;border-radius:20px;background-size:cover;background-position:center;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:22px 14px 20px;box-shadow:0 16px 34px rgba(2,44,73,.35);overflow:hidden;text-shadow:0 2px 10px rgba(0,0,0,.55);transition:transform .18s,box-shadow .18s}
+.cat-tile:hover{transform:translateY(-5px);box-shadow:0 22px 42px rgba(2,44,73,.45)}
+.cat-tile .cat-ico{width:52px;height:52px;margin:0 auto 10px;border-radius:50%;background:rgba(255,255,255,.88);font-size:1.45rem;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.cat-tile strong{font-size:1.35rem;letter-spacing:.02em;text-transform:none}
+.cat-tile small{color:#fef3c7;margin:4px auto 6px;font-weight:700}
+.cat-tile .more{color:#fcd34d}
+@media(max-width:900px){.band-grid{grid-template-columns:repeat(2,1fr);gap:14px}.cat-tile{min-height:190px}}
+@media(max-width:480px){.cat-tile{min-height:170px;padding:16px 8px}.cat-tile strong{font-size:1.15rem}}
