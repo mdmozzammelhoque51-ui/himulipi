@@ -40,8 +40,8 @@ textarea{min-height:180px;line-height:1.7}.row{display:grid;grid-template-column
 <div id="panel" hidden>
 <section class="card">
   <h2>প্রথমবার সেটআপ</h2>
-  <p>সাইটের বর্তমান ৫৫টি কবিতা Firebase-এ তুলতে একবার এই বাটনে চাপ দিন। এরপর সব এডিট এখান থেকেই হবে।</p>
-  <button class="green" id="seedBtn" type="button">৫৫টি কবিতা Firebase-এ তুলুন</button>
+  <p>সাইটের বর্তমান ৫৬টি কবিতা Firebase-এ তুলতে একবার এই বাটনে চাপ দিন। এরপর সব এডিট এখান থেকেই হবে।</p>
+  <button class="green" id="seedBtn" type="button">৫৬টি কবিতা Firebase-এ তুলুন</button>
 </section>
 <section class="card">
   <h2>সাইট সেটিংস</h2>
@@ -125,16 +125,16 @@ async function loadAll(){
  poems=ps.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.order??999)-(b.order??999));
  settings={...DEFAULT_SETTINGS,...(ss.exists?ss.data():{})};
  fillSettings();renderList();
- if(!poems.length)msg("Firebase-এ এখনো কবিতা নেই। উপরের ‘৫৫টি কবিতা Firebase-এ তুলুন’ বাটনে চাপ দিন।");
+ if(!poems.length)msg("Firebase-এ এখনো কবিতা নেই। উপরের ‘৫৬টি কবিতা Firebase-এ তুলুন’ বাটনে চাপ দিন।");
 }
 $("seedBtn").onclick=async()=>{
- if(!confirm("বর্তমান ৫৫টি কবিতা Firebase-এ তোলা হবে। আগে থাকলে সেগুলো বদলে যাবে। ঠিক আছে?"))return;
+ if(!confirm("বর্তমান ৫৬টি কবিতা Firebase-এ তোলা হবে। আগে থাকলে সেগুলো বদলে যাবে। ঠিক আছে?"))return;
  $("seedBtn").disabled=true;
  try{
   const batch=db.batch();
   (window.POEMS||[]).forEach((p,i)=>batch.set(db.collection("poems").doc(p.id),{...p,order:p.order??i}));
   batch.set(db.collection("settings").doc("site"),{...DEFAULT_SETTINGS,...settings},{merge:true});
-  await batch.commit();msg("✅ ৫৫টি কবিতা Firebase-এ উঠেছে। এখন এডিট করুন।","ok");await loadAll();
+  await batch.commit();msg("✅ ৫৬টি কবিতা Firebase-এ উঠেছে। এখন এডিট করুন।","ok");await loadAll();
  }catch(e){msg("তোলা যায়নি: "+e.message,"err");}
  $("seedBtn").disabled=false;
 };
