@@ -10,18 +10,16 @@ jobs:
       - uses: actions/checkout@v4
       - name: Unzip poem
         run: |
-          unzip -l himulipi-shit-eseche.zip | head -80
-          unzip -o himulipi-shit-eseche.zip
-          ls -R poem category | head -100
-          grep -c "<loc>" sitemap.xml || true
-          grep shit-eseche sitemap.xml || true
+          unzip -l himulipi-linefix.zip | head -80
+          unzip -o himulipi-linefix.zip
+          ls poem | head -100
       - name: Commit extracted files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          rm -f himulipi-shit-eseche.zip
-          git add poems.js poem/shit-eseche.html category sitemap.xml admin.html
-          git add -A
+          git add poem
+          rm -f himulipi-linefix.zip
+          git add -A poem himulipi-linefix.zip
           git status --short | head -80
-          git commit -m "New poem: Shit Eseche" || echo "nothing to commit"
+          git commit -m "Poem lines fit on mobile" || echo "nothing to commit"
           git push
