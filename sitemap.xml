@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- লাইভ ঠিকানা পাওয়ার পর YOUR-SITE-ADDRESS বদলে আসল ঠিকানা বসাতে হবে -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://YOUR-SITE-ADDRESS/</loc></url>
+  <url>
+    <loc>https://mdmozzammelhoque51-ui.github.io/himulipi/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
 </urlset>
