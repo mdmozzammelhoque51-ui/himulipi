@@ -110,6 +110,7 @@ function filtered() {
     if (sort === "old") return String(a.date).localeCompare(String(b.date));
     if (sort === "title") return String(a.title).localeCompare(String(b.title), "bn");
     return (b.featured === true) - (a.featured === true) ||
+           (a.order ?? 999) - (b.order ?? 999) ||
            String(b.date).localeCompare(String(a.date));
   });
   return list;
