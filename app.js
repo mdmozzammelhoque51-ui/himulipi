@@ -363,6 +363,13 @@ function applySettings(){
   const sub=$("heroSub");
   if(sub&&!siteSettings.heroSub) sub.textContent=
     `শব্দে শব্দে মনের কথা — ${authorName()}র ${bn(poems.length)}টি কবিতা এক জায়গায়। পড়ুন, খুঁজুন, প্রিয়জনকে শেয়ার করুন।`;
+  /* কবিতার সংখ্যা automatic: কবিতা বাড়লে সব জায়গায় নিজে নিজে বাড়বে */
+  const cnt=bn(poems.length);
+  const setMeta=(sel,val)=>{const m=document.querySelector(sel); if(m) m.setAttribute("content",val);};
+  setMeta('meta[name="description"]',`হিমুলিপি — কবি ${authorName()}র ${cnt}টি কবিতা এক জায়গায়। প্রেম, জীবন, প্রকৃতি, প্রতিবাদ, স্মৃতি ও ইসলামিক কবিতা পড়ুন ও শেয়ার করুন।`);
+  setMeta('meta[property="og:description"]',`মন ছুঁয়ে যাওয়া কবিতা, ${authorName()}র কলমে — ${cnt}টি কবিতা এক জায়গায়।`);
+  setMeta('meta[name="twitter:description"]',`মন ছুঁয়ে যাওয়া কবিতা, ${authorName()}র কলমে — ${cnt}টি কবিতা এক জায়গায়।`);
+  if(sub&&siteSettings.heroSub) sub.textContent=sub.textContent.replace(/[০-৯]+টি কবিতা/,cnt+"টি কবিতা");
 }
 function refreshAll(){
   categories=["সব",...new Set(poems.map(p=>p.category).filter(Boolean))];
