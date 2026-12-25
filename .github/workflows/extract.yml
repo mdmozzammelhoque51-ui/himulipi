@@ -10,16 +10,16 @@ jobs:
       - uses: actions/checkout@v4
       - name: Unzip poem
         run: |
-          unzip -l himulipi-pic-hires.zip | head -80
-          unzip -o himulipi-pic-hires.zip
-          ls -l poems.js poem/shit-eseche.html category/prokriti.html
+          unzip -l himulipi-count56.zip | head -80
+          unzip -o himulipi-count56.zip
+          ls -l index.html app.js
       - name: Commit extracted files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add poems.js poem/shit-eseche.html category/prokriti.html
-          rm -f himulipi-pic-hires.zip
-          git add -A poems.js poem/shit-eseche.html category/prokriti.html himulipi-pic-hires.zip
+          git add index.html app.js
+          rm -f himulipi-count56.zip
+          git add -A index.html app.js himulipi-count56.zip
           git status --short | head -80
-          git commit -m "Sharper poem picture" || echo "nothing to commit"
+          git commit -m "Poem count 56 + automatic count" || echo "nothing to commit"
           git push
