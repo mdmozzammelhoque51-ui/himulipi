@@ -10,8 +10,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Unzip poem
         run: |
-          unzip -l poem.zip | head -80
-          unzip -o poem.zip
+          unzip -l himulipi-shiter-pitha-20261226.zip | head -80
+          unzip -o himulipi-shiter-pitha-20261226.zip
           ls -l poem/*.html poem/*.js poem/*.css 2>/dev/null; ls -l poem/ | head -40
           for d in poem poem/*; do [ -d "$d" ] && find "$d" -maxdepth 2 -type f | head -80; done
       - name: Commit extracted files
@@ -19,7 +19,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           find poem -type f -exec git add {} + 2>/dev/null || true
-          git add -A poem
+          git add -A poem poems.js index.html sitemap.xml category images
           git status --short | head -80
           git commit -m "Extract poem zip" || echo "nothing to commit"
           git push
