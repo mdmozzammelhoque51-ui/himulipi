@@ -266,3 +266,58 @@ html[data-theme="dark"] .brand-text small{color:#9db8a8}
 .about-logo{width:min(300px,80%);height:auto}
 html[data-theme="dark"] .topbar{background:#083d24}
 @media(max-width:640px){.site-logo{height:38px}}
+
+/* ===== 2026-12-26: হিরো রিডিজাইন (AI Studio পরামর্শ) — সাদা বার + প্রাণবন্ত সবুজ হিরো ===== */
+.topbar{height:64px;background:#ffffff;color:#123524;box-shadow:0 2px 14px rgba(11,77,46,.12);padding:0 clamp(16px,4vw,56px)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand-icon{width:40px;height:40px;border-radius:11px;flex:none}
+.brand-text{display:flex;flex-direction:column;line-height:1}
+.site-logo-green{height:30px;width:auto;display:block}
+.brand-text small{color:#5b7a68;font-weight:700;font-size:.68rem;letter-spacing:.18em;margin-top:2px}
+.desk-nav a{color:#1d3b2a}.desk-nav a:hover{color:#0b4d2e}
+.desk-nav .desk-cta{background:#0b4d2e;color:#fff;padding:9px 20px}
+.desk-nav .desk-cta:hover{background:#0f5e39;color:#fff}
+.menu-btn{color:#0b4d2e;border:0;background:transparent}
+.hero{background:linear-gradient(145deg,#0f5e39 0%,#0a4a2c 48%,#06361f 100%);border:0;border-radius:0}
+.hero-inner{padding:68px clamp(20px,4vw,56px) 72px}
+.hero-text{max-width:40rem;position:relative;z-index:2}
+.hero-kicker-pill{display:inline-block;margin:0 0 18px;padding:5px 16px;border:1px solid rgba(255,201,60,.55);border-radius:999px;color:#ffc93c;font-family:"Tiro Bangla",serif;font-size:.95rem;font-weight:400;letter-spacing:.02em;background:rgba(255,201,60,.08)}
+.hero h1{font-family:"Tiro Bangla","Noto Serif Bengali",serif;font-weight:400;font-size:clamp(2.5rem,5.4vw,3.6rem);line-height:1.25;text-shadow:none}
+.hero h1 .hero-accent{color:#ffc93c}
+.hero h1 .hero-under{background:none;border-bottom:3px solid #f5b921;padding:0}
+.hero-sub{color:#dceee2;font-size:1.06rem;max-width:31rem;margin:18px 0 26px}
+.btn-gold{background:linear-gradient(180deg,#ffcf48,#f5b921);color:#06311c;font-weight:800;border-radius:999px;padding:14px 30px;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.btn-gold:hover{background:linear-gradient(180deg,#ffd95e,#ffc93c)}
+.btn-hero-outline{border:1.5px solid rgba(255,255,255,.8);color:#fff;border-radius:999px;padding:13px 28px;background:transparent}
+.hero-quote{margin:26px 0 0;background:rgba(255,255,255,.07);border-left:4px solid #f5b921;border-radius:8px;padding:10px 16px;max-width:28rem}
+.hero-quote blockquote{font-size:1rem}
+.hero-quote figcaption{color:#bfe3cd;font-size:.88rem}
+.hero-motif{position:absolute;right:-40px;bottom:-30px;width:min(560px,58vw);opacity:.16;z-index:1;pointer-events:none}
+html[data-theme="dark"] .topbar{background:#ffffff}
+html[data-theme="dark"] .desk-nav a{color:#1d3b2a}
+html[data-theme="dark"] .menu-btn{color:#0b4d2e}
+@media(max-width:900px){
+  .topbar{height:60px;padding:0 16px}
+  .brand-icon{width:36px;height:36px}
+  .site-logo-green{height:26px}
+  .hero-inner{padding:30px 20px 34px;text-align:left}
+  .hero-kicker-pill{margin-bottom:12px;font-size:.9rem}
+  .hero h1{font-size:2.25rem;line-height:1.28}
+  .hero-sub{font-size:.98rem;margin:12px 0 20px}
+  .hero-btns{flex-direction:row;flex-wrap:wrap;gap:10px}
+  .hero-btns .btn{width:auto;padding:12px 20px;font-size:.95rem;justify-content:center}
+  .hero-quote{margin-top:20px;padding:8px 14px}
+  .hero-quote blockquote{font-size:.92rem}
+  .hero-motif{right:-90px;bottom:-46px;width:340px;opacity:.12;transform:none}
+}
+@media(max-width:900px){
+  .hero-inner{padding:24px 20px 26px}
+  .hero h1{font-size:2.02rem;line-height:1.24}
+  .hero-sub{margin:10px 0 16px;font-size:.94rem}
+  .hero-btns .btn{padding:10px 16px;font-size:.9rem}
+  .hero-quote{margin-top:16px}
+}
+
+.hero-kicker-img{display:block;height:1.35em;width:auto}
+
+.hero-himur-img{display:block;height:1.12em;width:auto;margin-top:.06em}

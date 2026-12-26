@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700;800&family=Baloo+Da+2:wght@600;700;800&family=Galada&family=Noto+Serif+Bengali:wght@700;800;900&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261223-catbg1">
+<link rel="stylesheet" href="styles.css?v=20261226-hero4">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"হিমুলিপি","alternateName":"Himulipi","url":"https://himulipi.pages.dev/","inLanguage":"bn","description":"কবি হিমুর কবিতার ওয়েবসাইট","author":{"@type":"Person","name":"হিমু"}},{"@type":"Person","name":"হিমু","description":"বাংলা কবি, হিমুলিপির লেখক","url":"https://himulipi.pages.dev/"}]}
 </script>
@@ -39,7 +39,10 @@
 
 <!-- ===== ১. উপরের সাদা বার: বাঁয়ে লোগো+নাম, ডানে নেভ (ডেস্কটপ) / মেনু (মোবাইল) ===== -->
 <header class="topbar">
-  <a class="brand" href="#home" aria-label="হিমুলিপি হোম"><img class="site-logo" src="logo.png" alt="হিমুলিপি"></a>
+  <a class="brand" href="#home" aria-label="হিমুলিপি হোম">
+    <img class="brand-icon" src="favicon-192.png" alt="" aria-hidden="true">
+    <span class="brand-text"><img class="site-logo-green" src="logo-green.png" alt="হিমুলিপি"><small>হিমুর কবিতা</small></span>
+  </a>
   <nav class="desk-nav" aria-label="প্রধান মেনু">
     <a href="#home">হোম</a>
     <a href="#featured">বাছাই করা</a>
@@ -74,35 +77,25 @@
 <section class="hero" id="home" aria-label="হিমুলিপি">
   <div class="hero-inner">
     <div class="hero-text">
-      <h1 id="heroTitle">মন ছুঁয়ে যাওয়া<br><span class="hero-accent">কবিতা,</span><br>হিমুর <span class="hero-under">কলমে</span></h1>
-      <p class="hero-sub" id="heroSub">শব্দে শব্দে মনের কথা — হিমুর ৫৮টি কবিতা এক জায়গায়। পড়ুন, খুঁজুন, প্রিয়জনকে শেয়ার করুন।</p>
+      <p class="hero-kicker-pill"><img class="hero-kicker-img" src="kicker-omorjibon.png" alt="হিমুলিপির কাব্য-আঙিনা"></p>
+      <h1 id="heroTitle">মন ছুঁয়ে যাওয়া<br><span class="hero-accent">কবিতা,</span><br><img class="hero-himur-img" src="himur-kolome-omorjibon.png" alt="হিমুর কলমে"></h1>
+      <p class="hero-sub" id="heroSub">শব্দে শব্দে মনের কথা — প্রেম, জীবন, প্রকৃতি ও স্মৃতির কবিতা এক জায়গায়। পড়ুন ও প্রিয়জনকে শেয়ার করুন।</p>
       <div class="hero-btns">
-        <a class="btn btn-gold" href="#kobita">✦ সব কবিতা পড়ুন</a>
-        <a class="btn btn-hero-outline" href="#poem/peye-gele-furabe-na">প্রিয় কবিতাটি পড়ুন</a>
+        <a class="btn btn-gold" href="#kobita">সব কবিতা পড়ুন <span id="heroBtnCount">(৫৮টি)</span> →</a>
+        <a class="btn btn-hero-outline" href="#featured">বাছাই করা লেখা</a>
       </div>
       <figure class="hero-quote">
         <blockquote id="dailyQuote">“যে কথা মনে জমে থাকে, কবিতা তাকে আলোয় আনে।”</blockquote>
-        <figcaption>— আজকের ভাবনা · ✍️ হিমু</figcaption>
+        <figcaption>— হিমু</figcaption>
       </figure>
     </div>
   </div>
-  <svg class="hero-motif" viewBox="0 0 640 420" aria-hidden="true" focusable="false">
-    <g fill="#f5b921">
-      <rect x="306" y="6" width="26" height="104" rx="13"/>
-      <rect x="150" y="52" width="26" height="104" rx="13" transform="rotate(-38 163 104)"/>
-      <rect x="464" y="52" width="26" height="104" rx="13" transform="rotate(38 477 104)"/>
-      <rect x="38" y="168" width="26" height="104" rx="13" transform="rotate(-72 51 220)"/>
-      <rect x="576" y="168" width="26" height="104" rx="13" transform="rotate(72 589 220)"/>
-    </g>
-    <path d="M320 168c-52-44-132-58-216-40v252c84-18 164-4 216 40 52-44 132-58 216-40V128c-84-18-164-4-216 40Z" fill="#f5b921"/>
-    <path d="M320 168c-52-44-132-58-216-40v252c84-18 164-4 216 40V168Z" fill="#ffc93c"/>
-    <path d="M320 168v252" stroke="#0b4d2e" stroke-width="10"/>
-    <g stroke="#0b4d2e" stroke-width="9" stroke-linecap="round" opacity=".55">
-      <path d="M150 196c44-8 88-4 128 12M150 244c44-8 88-4 128 12M150 292c44-8 88-4 128 12"/>
-      <path d="M362 208c40-16 84-20 128-12M362 256c40-16 84-20 128-12M362 304c40-16 84-20 128-12"/>
-    </g>
-    <path d="M352 44a52 52 0 1 0 34 84 42 42 0 1 1-34-84Z" fill="#ffe9a8"/>
-    <path d="M252 30l7 18 18 7-18 7-7 18-7-18-18-7 18-7Z" fill="#ffe9a8"/>
+  <svg class="hero-motif" viewBox="0 0 640 420" aria-hidden="true" focusable="false" fill="none" stroke="#ffc93c" stroke-width="3" stroke-linecap="round">
+    <path d="M320 150c-56-46-140-60-228-42v244c88-18 172-4 228 42 56-46 140-60 228-42V108c-88-18-172-4-228 42Z"/>
+    <path d="M320 150v244"/>
+    <path d="M140 168c46-8 92-3 134 14M140 216c46-8 92-3 134 14M140 264c46-8 92-3 134 14" opacity=".7"/>
+    <path d="M366 182c42-17 88-22 134-14M366 230c42-17 88-22 134-14M366 278c42-17 88-22 134-14" opacity=".7"/>
+    <path d="M320 96c-4-26 8-48 30-62-2 26-12 48-30 62Zm0 0c4-26-8-48-30-62 2 26 12 48 30 62Z" opacity=".85"/>
   </svg>
 </section>
 
@@ -248,6 +241,6 @@
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 <script src="firebase-config.js?v=20261223-admin1"></script>
 <script src="poems.js?v=20261226-pitha1"></script>
-<script src="app.js?v=20261225-featured3"></script>
+<script src="app.js?v=20261226-hero4"></script>
 </body>
 </html>
