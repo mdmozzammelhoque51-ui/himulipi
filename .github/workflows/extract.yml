@@ -1,4 +1,4 @@
-name: Extract poem
+name: Extract logo system
 on:
   workflow_dispatch:
 permissions:
@@ -8,16 +8,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Unzip poem
+      - name: Unzip logo system
         run: |
-          unzip -l himulipi-shiter-pitha-20261226.zip | head -80
-          unzip -o himulipi-shiter-pitha-20261226.zip
-          ls -l poem/shiter-pitha.html
-          find poem -maxdepth 1 -type f | sort | tail -20
+          unzip -l himulipi-logo-system-20261226.zip | head -80
+          unzip -o himulipi-logo-system-20261226.zip
+          ls -l
+          ls -l admin-logo.html || true
       - name: Commit extracted files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A poem poems.js index.html sitemap.xml category images
+          git add -A ':!*.zip' ':!**/*.zip'
           git status --short
-          if git diff --cached --quiet; then echo "No changes"; else git commit -m "Extract poem zip"; git push; fi
+          if git diff --cached --quiet; then echo "No changes"; else git commit -m "Extract logo system zip"; git push; fi
