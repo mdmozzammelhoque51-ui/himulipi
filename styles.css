@@ -255,3 +255,14 @@ html[data-theme="dark"] .brand-text small{color:#9db8a8}
 .cat-tile .more{color:#fcd34d}
 @media(max-width:900px){.band-grid{grid-template-columns:repeat(2,1fr);gap:14px}.cat-tile{min-height:190px}}
 @media(max-width:480px){.cat-tile{min-height:170px;padding:16px 8px}.cat-tile strong{font-size:1.15rem}}
+
+/* ===== 2026-12-26: কেন্দ্রীয় লোগো (logo.png এক জায়গায় বদলালেই সব জায়গায় বদলাবে) ===== */
+.topbar{background:#0b4d2e;color:#fff}
+.site-logo{height:46px;width:auto;display:block}
+.desk-nav a{color:#eafff2}.desk-nav a:hover{color:#ffc93c}
+.desk-nav .desk-cta{background:#f5b921;color:#231a00}
+.menu-btn{color:#fff;border-color:rgba(255,255,255,.65)}
+.footer-logo{height:42px;width:auto}
+.about-logo{width:min(300px,80%);height:auto}
+html[data-theme="dark"] .topbar{background:#083d24}
+@media(max-width:640px){.site-logo{height:38px}}

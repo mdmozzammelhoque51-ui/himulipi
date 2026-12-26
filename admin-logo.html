@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>হিমুলিপি — লোগো বদলান</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="favicon-192.png" type="image/png">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"Anek Bangla",sans-serif;background:#f3f7f4;color:#123524}
+header{background:#0b4d2e;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
+header img{height:40px}header a{color:#ffe9a8;font-weight:700;text-decoration:none}
+main{max-width:640px;margin:0 auto;padding:16px}
+.card{background:#fff;border-radius:18px;padding:20px;margin:14px 0;box-shadow:0 2px 12px #0001;text-align:center}
+.round{width:170px;height:170px;border-radius:50%;background:#0b4d2e;display:grid;place-items:center;margin:8px auto;overflow:hidden;border:4px solid #f5b921}
+.round img{max-width:88%;max-height:88%}
+.bar{background:#0b4d2e;border-radius:12px;padding:12px;text-align:left;margin:10px 0}
+.bar img{height:44px}.cream{background:#f7f5ef;border:1px solid #e5e0d2}
+button{font:inherit;border:0;border-radius:999px;padding:13px 26px;cursor:pointer;font-weight:800;font-size:1.05rem}
+.gold{background:#f5b921;color:#231a00}.green{background:#0b7a43;color:#fff}.ghost{background:#e8f1ea;color:#0b4d2e}
+button:disabled{opacity:.5}
+input[type=password]{width:100%;font:inherit;padding:12px;border:1.5px solid #c9d8cc;border-radius:10px}
+.msg{padding:12px;border-radius:12px;background:#fff3cd;margin:12px 0;display:none;text-align:left}
+.ok{background:#d9f2e2}.err{background:#fbe0dc}
+ol{text-align:left;line-height:1.9}small{color:#567}
+.drop{border:2px dashed #9db8a6;border-radius:14px;padding:18px;margin:12px 0}
+.drop.over{background:#eaf6ee}
+</style>
+</head>
+<body>
+<header><img src="logo.png" alt="হিমুলিপি"><a href="index.html">সাইট দেখুন →</a></header>
+<main>
+<section class="card">
+  <h2>🖼️ লোগো বদলান</h2>
+  <p>ফেসবুকের প্রোফাইল ছবির মতো — এখানে একবার বদলালেই পুরো ওয়েবসাইটের সব জায়গায় লোগো বদলে যাবে।</p>
+  <div class="round"><img id="roundPreview" src="logo.png" alt="বর্তমান লোগো"></div>
+  <p><small>এখনকার লোগো</small></p>
+  <div class="drop" id="drop">
+    <button class="gold" id="pickBtn" type="button">📷 নতুন লোগো বেছে নিন</button>
+    <p><small>ছবি টেনে এখানেও ছাড়তে পারো। স্বচ্ছ (transparent) PNG হলে সবচেয়ে ভালো।</small></p>
+    <input type="file" id="file" accept="image/*" hidden>
+  </div>
+  <div id="previewBox" hidden>
+    <p><b>নতুন লোগো এমন দেখাবে:</b></p>
+    <div class="bar"><img id="barPreview" alt="প্রিভিউ"></div>
+    <div class="bar cream"><img id="creamPreview" alt="প্রিভিউ"></div>
+    <button class="green" id="saveBtn" type="button">✅ সেভ করুন</button>
+  </div>
+  <div class="msg" id="msg"></div>
+</section>
+<section class="card">
+  <h3>🔑 একবারের সেটআপ (শুধু প্রথমবার)</h3>
+  <ol>
+    <li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">এই লিংকে যাও</a> (GitHub-এ লগইন লাগতে পারে)।</li>
+    <li>নাম দাও: <b>himulipi-logo</b>। মেয়াদ: <b>No expiration</b> বা ১ বছর।</li>
+    <li><b>Repository access</b>-এ <b>Only select repositories</b> বেছে শুধু <b>himulipi</b> সিলেক্ট করো।</li>
+    <li><b>Permissions → Repository permissions → Contents</b>-এ <b>Read and write</b> দাও। আর কিছু লাগবে না।</li>
+    <li><b>Generate token</b> চেপে কোডটা কপি করে নিচে বসাও।</li>
+  </ol>
+  <input type="password" id="token" placeholder="এখানে কোডটা বসাও (github_pat_...)" autocomplete="off">
+  <p><small>কোডটা শুধু তোমার এই ফোন/ব্রাউজারেই থাকবে, কোথাও পাঠানো হবে না।</small></p>
+  <button class="ghost" id="clearBtn" type="button">কোড মুছে ফেলুন</button>
+  <p><small>ঝামেলা মনে হলে নতুন লোগোর ছবিটা Muse-কে পাঠিয়ে দিলেই হবে, ও বসিয়ে দেবে।</small></p>
+</section>
+</main>
+<script>
+const REPO="mdmozzammelhoque51-ui/himulipi", KEY="himulipi_gh_token";
+const $=id=>document.getElementById(id);
+let newImg=null;
+$("token").value=localStorage.getItem(KEY)||"";
+$("token").addEventListener("change",e=>localStorage.setItem(KEY,e.target.value.trim()));
+$("clearBtn").onclick=()=>{localStorage.removeItem(KEY);$("token").value="";show("কোড মুছে ফেলা হয়েছে।","ok")};
+function show(t,c){const m=$("msg");m.textContent=t;m.className="msg "+(c||"");m.style.display="block"}
+$("pickBtn").onclick=()=>$("file").click();
+$("file").onchange=e=>load(e.target.files[0]);
+["dragover","dragleave","drop"].forEach(ev=>$("drop").addEventListener(ev,e=>{e.preventDefault();$("drop").classList.toggle("over",ev==="dragover");if(ev==="drop")load(e.dataTransfer.files[0])}));
+function load(f){if(!f)return;const img=new Image();img.onload=()=>{newImg=img;const u=URL.createObjectURL(f);
+  $("roundPreview").src=u;$("barPreview").src=u;$("creamPreview").src=u;$("previewBox").hidden=false;show("ছবি তৈরি। পছন্দ হলে ‘সেভ করুন’ চাপো।","ok")};
+  img.src=URL.createObjectURL(f)}
+function toPng(img,w,h,bg,pad){const c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d");
+  if(bg){x.fillStyle=bg;x.fillRect(0,0,w,h)}
+  const s=Math.min((w-pad*2)/img.width,(h-pad*2)/img.height),dw=img.width*s,dh=img.height*s;
+  x.drawImage(img,(w-dw)/2,(h-dh)/2,dw,dh);return c.toDataURL("image/png").split(",")[1]}
+async function put(path,b64,token){
+  const api=`https://api.github.com/repos/${REPO}/contents/${path}`;
+  const head={Authorization:"Bearer "+token,Accept:"application/vnd.github+json"};
+  let sha;const g=await fetch(api,{headers:head});
+  if(g.ok)sha=(await g.json()).sha; else if(g.status!==404)throw new Error("GitHub বলছে: "+g.status);
+  const r=await fetch(api,{method:"PUT",headers:head,body:JSON.stringify({message:"Update logo via admin-logo",content:b64,sha})});
+  if(!r.ok)throw new Error("সেভ হয়নি ("+r.status+")। কোডটা ঠিক আছে কিনা দেখো।");
+}
+$("saveBtn").onclick=async()=>{
+  const token=$("token").value.trim();
+  if(!token)return show("আগে নিচের ঘরে GitHub কোডটা বসাও (একবারের সেটআপ)।","err");
+  if(!newImg)return show("আগে নতুন লোগোর ছবি বেছে নাও।","err");
+  localStorage.setItem(KEY,token);
+  $("saveBtn").disabled=true;show("সেভ হচ্ছে… একটু অপেক্ষা করো।");
+  try{
+    const w=Math.min(1200,newImg.width),h=Math.round(newImg.height*w/newImg.width);
+    await put("logo.png",toPng(newImg,w,h,null,0),token);
+    for(const s of [512,192,64,32]) await put(`favicon-${s}.png`,toPng(newImg,s,s,"#0b4d2e",Math.round(s*0.08)),token);
+    show("হয়ে গেছে! 🎉 ১–২ মিনিটের মধ্যে পুরো ওয়েবসাইটে নতুন লোগো দেখা যাবে।","ok");
+  }catch(e){show(e.message,"err")}
+  $("saveBtn").disabled=false;
+};
+</script>
+</body>
+</html>
