@@ -8,16 +8,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Unzip hero
+      - name: Unzip poem
         run: |
-          unzip -l himulipi-hero-final-20261226.zip | head -80
-          unzip -o himulipi-hero-final-20261226.zip
-          ls -l index.html styles.css app.js poems.js
-          find . -maxdepth 2 -type f | sort | tail -40
+          unzip -l himulipi-shiter-pitha-20261226.zip | head -80
+          unzip -o himulipi-shiter-pitha-20261226.zip
+          ls -l poem/shiter-pitha.html
+          find poem -maxdepth 1 -type f | sort | tail -20
       - name: Commit extracted files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A ':!*.zip'
+          git add -A poem poems.js index.html sitemap.xml category images
           git status --short
-          if git diff --cached --quiet; then echo "No changes"; else git commit -m "Extract hero zip"; git push; fi
+          if git diff --cached --quiet; then echo "No changes"; else git commit -m "Extract poem zip"; git push; fi
