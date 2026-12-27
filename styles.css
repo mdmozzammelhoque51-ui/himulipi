@@ -321,3 +321,34 @@ html[data-theme="dark"] .menu-btn{color:#0b4d2e}
 .hero-kicker-img{display:block;height:1.35em;width:auto}
 
 .hero-himur-img{display:block;height:1.12em;width:auto;margin-top:.06em}
+
+/* ===== 2026-12-28: ফুটার প্রফেশনাল (AI Studio পরামর্শ) — preview ===== */
+footer{background:#083d24;color:#dcebdd;padding:48px clamp(18px,4vw,48px) 0}
+.footer-grid{max-width:1180px;margin:auto;display:grid;grid-template-columns:1.2fr 1fr .8fr;gap:38px;align-items:start}
+.footer-col p{margin:0 0 12px;line-height:1.7}
+footer strong{color:#ffc93c;display:block;margin-bottom:16px;letter-spacing:.04em;text-transform:none;font-size:1.02rem}
+footer a{color:#dcebdd;text-decoration:none}
+footer a:hover{color:#ffc93c}
+footer nav a{display:block;padding:7px 0}
+.footer-brand{display:flex;align-items:center;gap:12px;margin:0 0 12px}
+.footer-logo{height:44px;width:auto}
+.footer-site-name{font-size:1.45rem;font-weight:800;color:#ffffff;letter-spacing:.01em}
+.footer-slogan{color:#c4ddc9}
+.footer-fb{margin-top:16px}
+.footer-fb-btn{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,201,60,.55);color:#ffffff;border-radius:999px;padding:9px 18px 9px 10px;font-weight:700}
+.footer-fb-btn:hover{background:rgba(255,201,60,.16);color:#ffc93c}
+.footer-fb-icon{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#1877f2;color:#fff;font-weight:800;font-size:.95rem}
+.footer-copy{max-width:1180px;margin:40px auto 0;padding:18px 0 22px;border-top:1px solid rgba(220,235,221,.22);text-align:center;color:#b9d2be}
+@media(max-width:900px){.footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){
+  footer{padding:40px 20px 0}
+  .footer-grid{grid-template-columns:1fr;gap:30px}
+  .footer-col{text-align:left}
+  footer nav a{padding:10px 0}
+  .footer-fb-btn{padding:11px 20px 11px 12px}
+}
+
+/* লেখক পরিচিতি: সংযত প্রফেশনাল ছোঁয়া (gradient টান বাদ) */
+.about-rule{display:flex;align-items:center;gap:8px;margin:-8px 0 18px}
+.about-rule::before{content:"";width:7px;height:7px;border-radius:50%;background:#c9a227;flex:none}
+.about-rule i{display:block;width:44px;height:2px;background:#0f5e39;border-radius:1px}

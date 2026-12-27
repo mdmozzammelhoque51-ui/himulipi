@@ -1,6 +1,6 @@
 "use strict";
 let poems = Array.isArray(window.POEMS) ? [...window.POEMS] : [];
-let siteSettings = {siteName:"হিমুলিপি",slogan:"শব্দে শব্দে মনের কথা, একেকটা পাতায় লেখা।",author:"হিমু",heroHeadline:"",heroSub:"",heroBg:"",address:"আশুলিয়া, সাভার, ঢাকা"};
+let siteSettings = {siteName:"হিমুলিপি",slogan:"শব্দে শব্দে মনের কথা, একেকটা পাতায় লেখা।",author:"হিমু",heroHeadline:"",heroSub:"",heroBg:"",address:"সাভার, ঢাকা"};
 function authorName(){return siteSettings.author||"হিমু";}
 const bn = n => Number(n).toLocaleString("bn-BD");
 const $ = id => document.getElementById(id);
