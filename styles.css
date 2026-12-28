@@ -352,3 +352,15 @@ footer nav a{display:block;padding:7px 0}
 .about-rule{display:flex;align-items:center;gap:8px;margin:-8px 0 18px}
 .about-rule::before{content:"";width:7px;height:7px;border-radius:50%;background:#c9a227;flex:none}
 .about-rule i{display:block;width:44px;height:2px;background:#0f5e39;border-radius:1px}
+
+/* ===== 2026-12-28: ডেস্কটপ header + ফাঁকা জায়গা fix ===== */
+/* header: favicon-এর ভেতরেও "হিমুলিপি" লেখা থাকায় পাশের wordmark-এর সঙ্গে দ্বিগুণ/ভাঙা দেখাত; icon সরিয়ে শুধু wordmark */
+.brand{gap:0}
+.site-logo-green{height:36px}
+.brand-text small{margin-top:1px}
+@media(max-width:640px){.site-logo-green{height:30px}}
+/* scroll progress: রঙধনু gradient বাদ, এক রঙের সবুজ */
+#scrollProgress{background:#0f5e39}
+/* সব-কবিতা section অনেক লম্বা (৫৯ কার্ড); reveal-এর ১২% threshold পূরণ হতে দেরি হওয়ায়
+   featured-এর নিচে বিশাল সাদা ফাঁকা দেখাত। এই section সবসময় দৃশ্যমান। */
+#kobita.reveal{opacity:1;transform:none}
