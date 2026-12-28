@@ -364,3 +364,15 @@ footer nav a{display:block;padding:7px 0}
 /* সব-কবিতা section অনেক লম্বা (৫৯ কার্ড); reveal-এর ১২% threshold পূরণ হতে দেরি হওয়ায়
    featured-এর নিচে বিশাল সাদা ফাঁকা দেখাত। এই section সবসময় দৃশ্যমান। */
 #kobita.reveal{opacity:1;transform:none}
+
+/* bottom cleanup 2026-12-28 */
+.about-grid{grid-template-columns:.55fr 1.45fr;gap:40px}
+.about-visual{min-height:0;padding:34px 24px;border-radius:16px;background:#f3f7f0;border:1px solid #dce8dc}
+.about-logo{width:120px;height:auto;margin:0 auto 10px;filter:none}
+.about-name{font-size:1.7rem;color:#0f5e39}
+.about-role{display:block;margin-top:4px}
+.cta-band{background:#083d24;color:#fff}
+.cta-band h2{color:#ffc93c}
+.newsletter-note{color:#c4ddc9}
+.newsletter-form input{border-radius:999px}
+@media(max-width:900px){.about-grid{grid-template-columns:1fr;gap:26px}.about-visual{padding:26px 20px}}
