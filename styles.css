@@ -376,3 +376,61 @@ footer nav a{display:block;padding:7px 0}
 .newsletter-note{color:#c4ddc9}
 .newsletter-form input{border-radius:999px}
 @media(max-width:900px){.about-grid{grid-template-columns:1fr;gap:26px}.about-visual{padding:26px 20px}}
+
+/* detail fix 20261228 */
+#kobitaTitle,#aboutTitle,#newsTitle{font-family:"Tiro Bangla","Noto Serif Bengali",serif;font-weight:400;letter-spacing:0}
+#kobita .rule,.detail-rule{width:56px;height:3px;border-radius:2px;background:#c9a227;margin:14px auto 22px}
+#kobita .rule::after,.detail-rule::after{content:none}
+.detail-rule.left{margin:10px 0 18px}
+.left-title{margin-bottom:0}
+.search-icon{flex:none;display:block}
+.about-visual{background:#f3f7f0;border:1px solid #dce8dc;color:#0f5e39}
+.about-role{color:#3d5a48}
+.cta-band{background:#083d24}
+.cta-band h2{color:#ffc93c}
+
+/* ===== 2026-12-28 compact bottom (Studio advice) ===== */
+#kobitaTitle,#aboutTitle,#newsTitle{font-family:"Noto Serif Bengali",serif;font-weight:700;font-size:26px;line-height:1.3}
+@media(min-width:901px){#kobitaTitle,#aboutTitle,#newsTitle{font-size:28px}}
+#kobita .rule,.detail-rule{width:30px;height:2px;background:#c9a227;border-radius:1px;margin:10px auto 16px}
+.detail-rule.left{margin:8px 0 14px}
+#about{padding-top:28px;padding-bottom:20px}
+#about .about-grid{max-width:840px;margin:auto;background:#fbf8ef;border:1px solid #e3ddc8;border-radius:16px;padding:24px 28px;grid-template-columns:auto 1fr;gap:28px;align-items:center}
+#about .about-visual{min-height:0;background:transparent;border:0;padding:0;text-align:center}
+#about .about-logo{width:72px;height:auto;margin:0 auto 8px}
+#about .about-role{display:block;font-size:.92rem}
+#about .about-text p{margin:0 0 14px;line-height:1.75}
+.about-actions{gap:10px}
+.about-btn-solid{background:#0f5e39;color:#fff;padding:9px 18px;font-size:.95rem;border-radius:999px}
+.about-btn-outline{background:transparent;border:1.5px solid #0f5e39;color:#0f5e39;padding:8px 18px;font-size:.95rem;border-radius:999px}
+.cta-band{background:#eef4ef;color:#14301f;border-top:1px solid #d7e3da;border-bottom:1px solid #d7e3da;padding:24px clamp(18px,4vw,48px) 20px}
+.cta-band h2{color:#0f5e39}
+.newsletter-sub{margin:6px 0 0;color:#3d5a48}
+.newsletter-form{margin-top:14px;gap:10px}
+.newsletter-form input{padding:10px 16px;border:1px solid #c9d8cc;border-radius:999px;min-width:min(300px,86vw);background:#fff;color:#14301f}
+.cta-band .btn-outline-light{background:#0f5e39;border:1.5px solid #0f5e39;color:#fff;padding:9px 18px;border-radius:999px}
+.newsletter-msg{min-height:0;margin:6px 0 0}
+.newsletter-note{color:#5a7263;font-size:.85rem;margin:8px 0 0}
+.contact-actions{margin-top:10px}
+.cta-band .btn-white{background:#fff;border:1px solid #c9d8cc;color:#0f5e39;padding:7px 16px;font-size:.9rem;border-radius:999px}
+footer{background:#083d24;padding:28px clamp(18px,4vw,48px) 14px;font-size:14px}
+.footer-grid{gap:20px}
+.footer-col p{margin:0 0 4px;line-height:1.65}
+footer strong{margin-bottom:10px}
+footer nav a{padding:4px 0}
+.footer-brand{margin:0 0 8px}
+.footer-logo{height:36px}
+.footer-fb{margin-top:10px}
+.footer-fb-btn{padding:7px 14px 7px 8px;font-size:.92rem}
+.footer-copy{margin:18px auto 0;padding:12px 0 0;font-size:12.5px}
+@media(max-width:900px){
+ #kobitaTitle,#aboutTitle,#newsTitle{font-size:22px}
+ #about{padding-top:28px;padding-bottom:20px}
+ #about .about-grid{grid-template-columns:1fr;gap:16px;padding:20px;text-align:left}
+ #about .about-visual{text-align:left}
+ #about .about-logo{width:56px;margin:0 0 6px}
+ .cta-band{padding:24px 18px 20px}
+ footer{padding:22px 20px 14px}
+ .footer-grid{grid-template-columns:1fr;gap:20px}
+ footer nav a{padding:4px 0}
+}
