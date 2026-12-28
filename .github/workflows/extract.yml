@@ -10,8 +10,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Unzip poem
         run: |
-          unzip -l himulipi-bottom-fix-20261228.zip
-          unzip -o himulipi-bottom-fix-20261228.zip
+          unzip -l himulipi-detail-fix-20261228.zip
+          unzip -o himulipi-detail-fix-20261228.zip
           ls -l poem/shiter-pitha.html
           find poem category images -type f | head -n 100
       - name: Commit extracted files
